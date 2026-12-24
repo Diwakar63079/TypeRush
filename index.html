@@ -1,557 +1,62 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TypeRush — Typing Battle Arena</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TypeRush — Battle Arena</title>
 <style>
-:root {
-  --bg:#080b16;
-  --panel:#11182a;
-  --line:#26334e;
-  --cyan:#40f5ff;
-  --pink:#ff3cac;
-  --lime:#b7ff5a;
-  --muted:#8fa1bd;
-}
-*{box-sizing:border-box}
-body{
- margin:0;background:
- radial-gradient(ellipse at 15% 0%,#17214a 0,transparent 42%),
- radial-gradient(ellipse at 90% 15%,#35133e 0,transparent 34%),
- var(--bg);
- color:#edf6ff;font:15px/1.5 Inter,system-ui,sans-serif;
- min-height:100vh;
-}
-header{
- display:flex;justify-content:space-between;align-items:center;
- flex-wrap:wrap;gap:12px;padding:18px clamp(16px,5vw,70px);
- border-bottom:1px solid var(--line);
- background:#080b16e8;position:sticky;top:0;z-index:5;
- backdrop-filter:blur(14px);
-}
-.logo{font-size:22px;font-weight:950;letter-spacing:2px}
-.logo span{color:var(--cyan);text-shadow:0 0 16px #40f5ff88}
-.tag{font-size:10px;color:var(--pink);letter-spacing:3px}
-nav{display:flex;gap:7px;flex-wrap:wrap}
-button,select{
- font:inherit;color:inherit;background:#151f35;
- border:1px solid var(--line);border-radius:10px;
- padding:10px 14px;cursor:pointer;
-}
-button:hover,button.active{border-color:var(--cyan);box-shadow:0 0 16px #40f5ff30}
-button:disabled{opacity:.5;cursor:not-allowed}
-.primary{
- background:linear-gradient(100deg,#00b9cb,#6d55ff);
- border:0;color:white;font-weight:800;
-}
-main{max-width:1150px;margin:30px auto;padding:0 18px}
-.hero{
- display:flex;justify-content:space-between;align-items:end;
- gap:24px;margin-bottom:26px;flex-wrap:wrap;
-}
-.eyebrow{color:var(--lime);letter-spacing:3px;font-size:11px;font-weight:800}
-.hero h1{font-size:clamp(34px,6vw,60px);line-height:1;margin:10px 0}
-.hero h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 24px #40f5ff55}
-.hero p{color:var(--muted);max-width:570px}
-.status{border:1px solid #27505a;color:var(--lime);padding:9px 13px;border-radius:99px;font-size:12px}
-.grid{display:grid;grid-template-columns:1.7fr 1fr;gap:18px}
-.panel{
- background:linear-gradient(145deg,#141d32ed,#0e1526ed);
- border:1px solid var(--line);border-radius:18px;
- padding:20px;box-shadow:0 15px 50px #0005;
- margin-bottom:18px;min-width:0;
-}
-.panel h2{font-size:16px;margin:0 0 16px;letter-spacing:1px}
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
-.metric{background:#0a1120;border:1px solid #202d45;border-radius:12px;padding:12px}
-.metric small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px}
-.metric strong{font-size:25px;color:var(--cyan);font-variant-numeric:tabular-nums}
-.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.controls label{color:var(--muted);font-size:12px}
-.passage{
- min-height:125px;background:#080f1e;border:1px solid #263650;
- border-radius:12px;padding:18px;font:18px/1.9 ui-monospace,monospace;
- color:#7185a5;letter-spacing:.2px;overflow-wrap:anywhere;
-}
-.passage span.correct{color:var(--lime)}
-.passage span.wrong{color:#ff5b85;background:#5b1b36;border-radius:3px}
-.passage span.current{border-left:2px solid var(--cyan)}
-textarea,.field{
- width:100%;margin-top:12px;min-height:48px;
- background:#0a1120;color:#effaff;border:1px solid #30415f;
- border-radius:12px;padding:14px;font:15px/1.6 ui-monospace,monospace;
- outline:none;
-}
-textarea{min-height:100px;resize:vertical}
-textarea:focus,.field:focus{border-color:var(--cyan);box-shadow:0 0 15px #40f5ff22}
-.actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
-.hint{font-size:12px;color:var(--muted)}
-.side{display:grid;gap:0;align-content:start}
-.rank{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #24314a}
-.rank:last-child{border:0}
-.rank b{color:var(--lime)}
-.player{display:flex;gap:12px;align-items:center}
-.avatar{
- width:42px;height:42px;border-radius:12px;
- background:linear-gradient(135deg,#00d9e8,#803bff);
- display:grid;place-items:center;font-weight:900;font-size:20px;
-}
-.battlebox{background:linear-gradient(135deg,#20153a,#101b31);border:1px solid #51346d;border-radius:14px;padding:16px}
-.battlebox p{color:var(--muted);font-size:13px}
-.room{display:flex;gap:8px}
-.room input{min-width:0;flex:1;background:#080f1e;color:white;border:1px solid var(--line);border-radius:10px;padding:10px}
-#result{display:none;margin-top:14px;border:1px solid #4b7a55;background:#13251f;padding:14px;border-radius:12px}
-#authMessage{font-size:13px;color:var(--lime);overflow-wrap:anywhere}
-.hidden{display:none!important}
-.footer{text-align:center;color:#687b98;font-size:11px;padding:28px}
-.section-title{color:var(--cyan);margin-bottom:10px}
-@media(max-width:800px){
- .grid{grid-template-columns:1fr}
- .hero{align-items:start;flex-direction:column}
- header{align-items:flex-start;flex-direction:column}
-}
-@media(max-width:430px){
- .metrics{grid-template-columns:repeat(2,1fr)}
- .panel{padding:15px}
- nav button{padding:8px 10px;font-size:12px}
- .room{flex-wrap:wrap}
- .room input{width:100%;flex-basis:100%}
-}
-</style>
-</head>
-<body>
-
-<header>
- <div class="logo"><span>TYPE</span>RUSH <small class="tag">BATTLE ARENA</small></div>
- <nav>
-  <button class="active" data-tab="solo">Solo Run</button>
-  <button data-tab="battle">Battle Arena</button>
-  <button data-tab="leaderboard">Leaderboard</button>
-  <button data-tab="account">Account</button>
- </nav>
-</header>
-
-<main>
-<section class="hero">
- <div>
-  <div class="eyebrow">/// NEURAL INPUT TRAINING SYSTEM</div>
-  <h1>TYPE FASTER.<br><em>DOMINATE.</em></h1>
-  <p>Sharpen your reflexes, climb the ranks, and prove your words-per-minute in the neon arena.</p>
- </div>
- <div class="status">● SYSTEM ONLINE</div>
-</section>
-
-<div class="grid">
- <div>
-  <section class="panel" id="gamePanel">
-   <h2>⌁ SOLO TYPING RUN</h2>
-   <div class="metrics">
-    <div class="metric"><small>WPM</small><strong id="wpm">0</strong></div>
-    <div class="metric"><small>ACCURACY</small><strong id="accuracy">100%</strong></div>
-    <div class="metric"><small>TIME LEFT</small><strong id="time">60</strong></div>
-    <div class="metric"><small>XP EARNED</small><strong id="xp">0</strong></div>
-   </div>
-   <div class="controls">
-    <label>TIME</label>
-    <select id="duration">
-     <option value="30">30 seconds</option>
-     <option value="60" selected>60 seconds</option>
-     <option value="120">120 seconds</option>
-    </select>
-    <button id="restart">↻ Restart</button>
-    <span class="hint" id="state">Ready when you are</span>
-   </div>
-   <div class="passage" id="passage"></div>
-   <textarea id="typing" placeholder="Start typing here to begin your run..." spellcheck="false" autocomplete="off"></textarea>
-   <div class="actions">
-    <span class="hint">Tip: Accuracy matters as much as speed.</span>
-    <button class="primary" id="finish">Finish run</button>
-   </div>
-   <div id="result"></div>
-  </section>
-
-  <section class="panel" id="battlePanel">
-   <h2>⚡ MULTIPLAYER ARENA</h2>
-   <div class="battlebox">
-    <b>Challenge a friend</b>
-    <p>Create an online room or join a friend's room using a code.</p>
-    <div class="room">
-     <input id="roomCode" placeholder="ROOM CODE" maxlength="8">
-     <button id="createRoom" class="primary">Create</button>
-     <button id="joinRoom">Join</button>
-    </div>
-    <div class="hint" id="roomStatus" style="margin-top:12px">Login to use online rooms.</div>
-   </div>
-   <div id="roomPlayers" class="hint" style="margin-top:12px"></div>
-  </section>
-
-  <section class="panel" id="leaderPanel">
-   <h2>🏆 GLOBAL LEADERBOARD</h2>
-   <div id="leaderboard"><p class="hint">Loading scores...</p></div>
-   <button id="refreshBoard" style="margin-top:12px">↻ Refresh leaderboard</button>
-  </section>
- </div>
-
- <aside class="side">
-  <section class="panel">
-   <h2>⌖ YOUR PROFILE</h2>
-   <div class="player">
-    <div class="avatar" id="avatar">R</div>
-    <div>
-     <b id="playerName">Guest Player</b>
-     <div class="hint">LEVEL <span id="level">1</span> · <span id="totalxp">0</span> XP</div>
-    </div>
-   </div>
-   <div class="rank"><span>Personal best</span><b id="best">0 WPM</b></div>
-   <div class="rank"><span>Runs completed</span><b id="runs">0</b></div>
-   <div class="rank"><span>Next level</span><b id="nextxp">100 XP</b></div>
-   <p class="hint" id="profileStatus">Local guest profile</p>
-  </section>
-
-  <section class="panel" id="accountPanel">
-   <h2>👤 PLAYER ACCOUNT</h2>
-   <div id="authForms">
-    <input class="field" id="authUsername" placeholder="Username (for signup)">
-    <input class="field" id="authEmail" type="email" placeholder="Email address">
-    <input class="field" id="authPassword" type="password" placeholder="Password (minimum 6 characters)">
-    <button class="primary" id="signupBtn" style="width:100%;margin-top:12px">Create Account</button>
-    <button id="loginBtn" style="width:100%;margin-top:8px">Login</button>
-    <p class="hint">Create an account to save scores to the global leaderboard.</p>
-   </div>
-   <div id="loggedIn" class="hidden">
-    <p id="loggedEmail"></p>
-    <p class="hint" id="loggedUsername"></p>
-    <button id="logoutBtn" style="width:100%">Logout</button>
-   </div>
-   <p id="authMessage" aria-live="polite"></p>
-  </section>
- </aside>
-</div>
-<div class="footer">TYPERUSH // TRAIN YOUR HANDS. OWN THE KEYBOARD. // v2.0</div>
-</main>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-/* SUPABASE CONFIGURATION */
-const SUPABASE_URL = "https://pkertyofqlbxxotlxptz.supabase.co";
-const SUPABASE_KEY = "sb_publishable_bpFIwBk8OUeYtdORlpoD7A_aipRRi6a";
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-/* HELPERS */
-const $ = id => document.getElementById(id);
-const say = message => $("authMessage").textContent = message;
-
-const texts = [
- "The future belongs to those who keep learning and never stop improving their skills.",
- "Speed is nothing without control. Stay focused, trust your rhythm, and keep moving forward.",
- "Every expert was once a beginner who refused to give up when the challenge became difficult.",
- "Great players build great habits through patience, practice, and a little competitive fire.",
- "Technology moves fast, but a curious mind can always find a way to stay one step ahead.",
- "Success comes from consistent practice, strong focus, and the courage to try again."
-];
-
-let target="",started=false,ended=false,remaining=60,timer=null;
-let startedAt=0,totalXP=+(localStorage.trXp||0);
-let best=+(localStorage.trBest||0),runs=+(localStorage.trRuns||0);
-let scores=JSON.parse(localStorage.trScores||"[]");
-let currentUser=null,currentProfile=null,currentRoom=null;
-
-/* GAME */
-function newText(){
- target=texts[Math.floor(Math.random()*texts.length)];
- $("passage").innerHTML=[...target].map((c,i)=>
-  `<span data-i="${i}">${c===" "?"&nbsp;":c}</span>`).join("");
-}
-function reset(){
- clearInterval(timer);
- started=false;ended=false;
- remaining=+$("duration").value;
- $("time").textContent=remaining;
- $("wpm").textContent="0";
- $("accuracy").textContent="100%";
- $("xp").textContent="0";
- $("typing").value="";
- $("typing").disabled=false;
- $("result").style.display="none";
- $("state").textContent="Ready when you are";
- newText();
-}
-function stats(){
- const value=$("typing").value;
- let correct=0;
- for(let i=0;i<Math.min(value.length,target.length);i++)
-  if(value[i]===target[i])correct++;
- const acc=value.length?Math.round(correct/value.length*100):100;
- const mins=Math.max((Date.now()-startedAt)/60000,1/60000);
- const wpm=Math.round((correct/5)/mins);
- $("wpm").textContent=wpm;
- $("accuracy").textContent=acc+"%";
- $("xp").textContent=Math.round(correct/5*10);
- [...$("passage").children].forEach((s,i)=>{
-  s.className=i<value.length?(value[i]===target[i]?"correct":"wrong"):(i===value.length?"current":"");
- });
- return {wpm,acc,correct};
-}
-async function finish(){
- if(ended)return;
- ended=true;clearInterval(timer);
- const s=stats();
- const earned=Math.max(5,Math.round(s.correct/5*10*s.acc/100));
- totalXP+=earned;runs++;best=Math.max(best,s.wpm);
- scores.push({wpm:s.wpm,acc:s.acc,date:new Date().toLocaleDateString()});
- scores.sort((a,b)=>b.wpm-a.wpm);scores=scores.slice(0,5);
- localStorage.trXp=totalXP;
- localStorage.trRuns=runs;
- localStorage.trBest=best;
- localStorage.trScores=JSON.stringify(scores);
- $("typing").disabled=true;
- $("state").textContent="Run complete";
- $("result").style.display="block";
- $("result").innerHTML=`<b>RUN COMPLETE — ${s.wpm} WPM</b><br>
- Accuracy: ${s.acc}% · Correct characters: ${s.correct}<br>
- <span style="color:var(--lime)">+${earned} XP earned</span>`;
- profile();
- if(currentUser) await saveScore(s);
-}
-function profile(){
- $("best").textContent=best+" WPM";
- $("runs").textContent=runs;
- $("totalxp").textContent=totalXP;
- $("level").textContent=Math.floor(totalXP/100)+1;
- $("nextxp").textContent=(100-totalXP%100)+" XP";
-}
-$("typing").addEventListener("input",()=>{
- if(ended)return;
- if(!started){
-  started=true;startedAt=Date.now();
-  $("state").textContent="Typing in progress";
-  timer=setInterval(()=>{
-   remaining--;
-   $("time").textContent=remaining;
-   if(remaining<=0)finish();
-  },1000);
- }
- stats();
- if($("typing").value.length>=target.length)finish();
-});
-$("restart").onclick=reset;
-$("finish").onclick=()=>started?finish():$("state").textContent="Type a few characters first";
-$("duration").onchange=reset;
-
-/* ACCOUNT */
-function showGuest(){
- currentUser=null;currentProfile=null;
- $("authForms").classList.remove("hidden");
- $("loggedIn").classList.add("hidden");
- $("playerName").textContent="Guest Player";
- $("avatar").textContent="G";
- $("profileStatus").textContent="Local guest profile";
-}
-async function loadProfile(user){
- if(!user){showGuest();return;}
- currentUser=user;
- $("authForms").classList.add("hidden");
- $("loggedIn").classList.remove("hidden");
- $("loggedEmail").textContent=user.email||"Player";
- $("playerName").textContent=user.email||"Player";
- $("profileStatus").textContent="Connected account";
-
- const {data,error}=await db.from("profiles")
-  .select("username,xp,level")
-  .eq("id",user.id)
-  .maybeSingle();
-
- if(error){$("loggedUsername").textContent="Profile loading error: "+error.message;return;}
- currentProfile=data;
- if(data){
-  $("playerName").textContent=data.username;
-  $("avatar").textContent=(data.username||"P").charAt(0).toUpperCase();
-  $("loggedUsername").textContent="Username: "+data.username;
-  $("profileStatus").textContent="Online player profile";
-  totalXP=Math.max(totalXP,Number(data.xp)||0);
-  localStorage.trXp=totalXP;
-  profile();
- }
-}
-$("signupBtn").onclick=async()=>{
- const username=$("authUsername").value.trim();
- const email=$("authEmail").value.trim();
- const password=$("authPassword").value;
- if(!username||!email||!password){say("Please fill all fields.");return;}
- if(username.length<3){say("Username must be at least 3 characters.");return;}
- if(password.length<6){say("Password must be at least 6 characters.");return;}
- say("Creating account...");
- const {data,error}=await db.auth.signUp({
-  email,password,options:{data:{username}}
- });
- if(error){say(error.message);return;}
- if(data.session){
-  say("Account created successfully!");
-  await loadProfile(data.user);
- }else{
-  say("Account created! Check your email and confirm your account, then login.");
- }
-};
-$("loginBtn").onclick=async()=>{
- const email=$("authEmail").value.trim();
- const password=$("authPassword").value;
- if(!email||!password){say("Enter email and password.");return;}
- say("Logging in...");
- const {data,error}=await db.auth.signInWithPassword({email,password});
- if(error){say(error.message);return;}
- say("Login successful!");
- await loadProfile(data.user);
- await refreshBoard();
-};
-$("logoutBtn").onclick=async()=>{
- const {error}=await db.auth.signOut();
- if(error){say(error.message);return;}
- say("Logged out successfully.");
- showGuest();
-};
-db.auth.getSession().then(async({data})=>{
- await loadProfile(data.session?.user||null);
-});
-db.auth.onAuthStateChange((_event,session)=>{
- if(session?.user)loadProfile(session.user);
- else showGuest();
-});
-
-/* SAVE GLOBAL SCORE */
-async function saveScore(s){
- const duration=+$("duration").value;
- const {error}=await db.from("scores").insert({
-  player_id:currentUser.id,
-  wpm:s.wpm,
-  accuracy:s.acc,
-  duration
- });
- if(error){
-  say("Score could not be saved: "+error.message);
- }else{
-  say("Score saved to global leaderboard!");
- }
- await refreshBoard();
-
- const newXP=totalXP;
- await db.from("profiles").update({
-  xp:newXP,level:Math.floor(newXP/100)+1
- }).eq("id",currentUser.id);
-}
-
-/* GLOBAL LEADERBOARD */
-async function refreshBoard(){
- $("leaderboard").innerHTML='<p class="hint">Loading global scores...</p>';
- const {data,error}=await db.from("scores")
-  .select("wpm,accuracy,created_at,profiles(username)")
-  .order("wpm",{ascending:false})
-  .limit(10);
- if(error){
-  $("leaderboard").innerHTML='<p class="hint">Leaderboard error: '+escapeHTML(error.message)+'</p>';
-  return;
- }
- if(!data||!data.length){
-  $("leaderboard").innerHTML='<p class="hint">No scores yet. Be the first champion!</p>';
-  return;
- }
- $("leaderboard").innerHTML=data.map((s,i)=>`
-  <div class="rank">
-   <span>${["🥇","🥈","🥉"][i]||("#"+(i+1))} ${escapeHTML(s.profiles?.username||"Player")}</span>
-   <b>${Number(s.wpm)} WPM</b>
-  </div>`).join("");
-}
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
+:root{--bg:#080b16;--panel:#11182a;--line:#26334e;--cyan:#40f5ff;--pink:#ff3cac;--lime:#b7ff5a;--muted:#8fa1bd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#17214a,transparent 42%),radial-gradient(ellipse at 90% 15%,#35133e,transparent 34%),var(--bg);color:#edf6ff;font:15px/1.5 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:18px clamp(16px,5vw,70px);border-bottom:1px solid var(--line);background:#080b16ed;position:sticky;top:0;z-index:5}.logo{font-size:22px;font-weight:950;letter-spacing:2px}.logo span{color:var(--cyan)}nav{display:flex;gap:8px;flex-wrap:wrap}
+button,select{font:inherit;color:inherit;background:#151f35;border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}button:hover,button.active{border-color:var(--cyan);box-shadow:0 0 16px #40f5ff30}.primary{background:linear-gradient(100deg,#00b9cb,#6d55ff);border:0;color:white;font-weight:800}
+main{max-width:1150px;margin:30px auto;padding:0 18px}.hero{margin-bottom:26px}.eyebrow{color:var(--lime);letter-spacing:3px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(34px,6vw,60px);line-height:1;margin:10px 0}.hero em{font-style:normal;color:var(--cyan)}.hero p,.hint{color:var(--muted)}
+.grid{display:grid;grid-template-columns:1.7fr 1fr;gap:18px}.panel{background:linear-gradient(145deg,#141d32ed,#0e1526ed);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px;min-width:0}.panel h2{font-size:16px;margin:0 0 16px;letter-spacing:1px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.metric{background:#0a1120;border:1px solid #202d45;border-radius:12px;padding:12px}.metric small{display:block;color:var(--muted);font-size:10px}.metric strong{font-size:25px;color:var(--cyan)}
+.controls,.actions,.room{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.passage{min-height:125px;background:#080f1e;border:1px solid #263650;border-radius:12px;padding:18px;font:18px/1.9 ui-monospace,monospace;color:#7185a5;overflow-wrap:anywhere}.correct{color:var(--lime)}.wrong{color:#ff5b85;background:#5b1b36}.current{border-left:2px solid var(--cyan)}
+input,textarea{width:100%;margin-top:10px;background:#0a1120;color:#effaff;border:1px solid #30415f;border-radius:12px;padding:13px;font:15px system-ui;outline:none}textarea{min-height:100px;font-family:monospace}.room input{flex:1;min-width:0;width:auto}.rank{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #24314a}.rank b{color:var(--lime)}.player{display:flex;gap:12px;align-items:center}.avatar{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#00d9e8,#803bff);display:grid;place-items:center;font-weight:900;font-size:20px}
+.battlebox{background:linear-gradient(135deg,#20153a,#101b31);border:1px solid #51346d;border-radius:14px;padding:16px}.hidden{display:none!important}#result{display:none;margin-top:14px;border:1px solid #4b7a55;background:#13251f;padding:14px;border-radius:12px}#authMessage{color:var(--lime);overflow-wrap:anywhere}.footer{text-align:center;color:#687b98;font-size:11px;padding:28px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}}@media(max-width:430px){.metrics{grid-template-columns:repeat(2,1fr)}.panel{padding:15px}nav button{padding:8px 10px;font-size:12px}}
+</style></head><body>
+<header><div class="logo"><span>TYPE</span>RUSH <small style="color:var(--pink);font-size:10px">BATTLE ARENA</small></div><nav><button data-tab="gamePanel">Solo Run</button><button data-tab="battlePanel">Battle Arena</button><button data-tab="leaderPanel">Leaderboard</button><button data-tab="accountPanel">Account</button></nav></header>
+<main><section class="hero"><div class="eyebrow">/// NEURAL INPUT TRAINING SYSTEM</div><h1>TYPE FASTER.<br><em>DOMINATE.</em></h1><p>Sharpen your reflexes, climb the ranks, and prove your typing speed.</p></section>
+<div class="grid"><div>
+<section class="panel" id="gamePanel"><h2>⌁ SOLO TYPING RUN</h2><div class="metrics">
+<div class="metric"><small>WPM</small><strong id="wpm">0</strong></div><div class="metric"><small>ACCURACY</small><strong id="accuracy">100%</strong></div><div class="metric"><small>TIME LEFT</small><strong id="time">60</strong></div><div class="metric"><small>XP EARNED</small><strong id="xp">0</strong></div></div>
+<div class="controls"><label>TIME</label><select id="duration"><option value="30">30 seconds</option><option value="60" selected>60 seconds</option><option value="120">120 seconds</option></select><button id="restart">↻ Restart</button><span class="hint" id="state">Ready</span></div>
+<div class="passage" id="passage"></div><textarea id="typing" placeholder="Start typing here..." spellcheck="false"></textarea><div class="actions"><span class="hint">Accuracy matters as much as speed.</span><button class="primary" id="finish">Finish run</button></div><div id="result"></div></section>
+<section class="panel" id="battlePanel"><h2>⚡ MULTIPLAYER ARENA</h2><div class="battlebox"><b>Challenge a friend</b><p class="hint">Create an online room or join using a room code.</p><div class="room"><input id="roomCode" placeholder="ROOM CODE" maxlength="8"><button class="primary" id="createRoom">Create</button><button id="joinRoom">Join</button></div><div class="hint" id="roomStatus">Login to use online rooms.</div></div><div id="roomPlayers" class="hint"></div></section>
+<section class="panel" id="leaderPanel"><h2>🏆 GLOBAL LEADERBOARD</h2><div id="leaderboard">Loading scores...</div><button id="refreshBoard">↻ Refresh leaderboard</button></section></div>
+<aside><section class="panel"><h2>⌖ YOUR PROFILE</h2><div class="player"><div class="avatar" id="avatar">G</div><div><b id="playerName">Guest Player</b><div class="hint">LEVEL <span id="level">1</span> · <span id="totalxp">0</span> XP</div></div></div><div class="rank"><span>Personal best</span><b id="best">0 WPM</b></div><div class="rank"><span>Runs completed</span><b id="runs">0</b></div><div class="rank"><span>Next level</span><b id="nextxp">100 XP</b></div><p class="hint" id="profileStatus">Local guest profile</p></section>
+<section class="panel" id="accountPanel"><h2>👤 PLAYER ACCOUNT</h2><div id="authForms"><input id="authUsername" placeholder="Username (signup only)"><input id="authEmail" type="email" placeholder="Email address"><input id="authPassword" type="password" placeholder="Password (minimum 6 characters)"><button class="primary" id="signupBtn">Create Account</button><button id="loginBtn">Login</button></div><div id="loggedIn" class="hidden"><p id="loggedEmail"></p><p id="loggedUsername" class="hint"></p><button id="logoutBtn">Logout</button></div><p id="authMessage" aria-live="polite"></p></section></aside></div><div class="footer">TYPERUSH // TRAIN YOUR HANDS. OWN THE KEYBOARD.</div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+"use strict";
+const SUPABASE_URL="https://pkertyofqlbxxotlxptz.supabase.co";
+const SUPABASE_KEY="sb_publishable_bpFIwBk8OUeYtdORlpoD7A_aipRRi6a";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY),$=id=>document.getElementById(id);
+const say=m=>$("authMessage").textContent=m,esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let user=null,profile=null,room=null,channel=null,xp=+(localStorage.trXp||0),best=+(localStorage.trBest||0),runs=+(localStorage.trRuns||0);
+let target="",started=false,ended=false,left=60,timer=null,startAt=0;
+const texts=["The future belongs to those who keep learning and never stop improving their skills.","Speed is nothing without control. Stay focused, trust your rhythm, and keep moving forward.","Every expert was once a beginner who refused to give up when the challenge became difficult.","Great players build great habits through patience, practice, and a little competitive fire.","Technology moves fast, but a curious mind can always find a way to stay one step ahead.","Success comes from consistent practice, strong focus, and the courage to try again."];
+function update(){ $("best").textContent=best+" WPM";$("runs").textContent=runs;$("totalxp").textContent=xp;$("level").textContent=Math.floor(xp/100)+1;$("nextxp").textContent=(100-xp%100)+" XP"; }
+function guest(){user=null;profile=null;$("authForms").classList.remove("hidden");$("loggedIn").classList.add("hidden");$("playerName").textContent="Guest Player";$("avatar").textContent="G";$("profileStatus").textContent="Local guest profile";}
+async function loadProfile(u){if(!u){guest();return;}user=u;$("authForms").classList.add("hidden");$("loggedIn").classList.remove("hidden");$("loggedEmail").textContent=u.email||"Player";$("playerName").textContent=u.email||"Player";
+const {data,error}=await db.from("profiles").select("id,username,xp,level").eq("id",u.id).maybeSingle();if(error){$("loggedUsername").textContent="Profile error: "+error.message;return;}if(!data){$("loggedUsername").textContent="Profile missing. Check SQL trigger.";return;}profile=data;$("playerName").textContent=data.username;$("avatar").textContent=(data.username||"P")[0].toUpperCase();$("loggedUsername").textContent="Username: "+data.username;xp=Math.max(xp,+data.xp||0);localStorage.trXp=xp;$("profileStatus").textContent="Connected account";update();}
+$("signupBtn").onclick=async()=>{let username=$("authUsername").value.trim(),email=$("authEmail").value.trim(),password=$("authPassword").value;if(username.length<3||!email||password.length<6){say("Enter username (3+ chars), email and password (6+ chars).");return;}say("Creating account...");let {data,error}=await db.auth.signUp({email,password,options:{data:{username}}});if(error){say(error.message);return;}if(data.session){say("Account created.");await loadProfile(data.user);}else say("Check your email to confirm, then log in.");};
+$("loginBtn").onclick=async()=>{let email=$("authEmail").value.trim(),password=$("authPassword").value;if(!email||!password){say("Enter email and password.");return;}say("Logging in...");let {data,error}=await db.auth.signInWithPassword({email,password});if(error){say(error.message);return;}say("Login successful.");await loadProfile(data.user);refreshBoard();};
+$("logoutBtn").onclick=async()=>{let {error}=await db.auth.signOut();if(error){say(error.message);return;}say("Logged out.");guest();};
+db.auth.getSession().then(({data,error})=>error?say(error.message):loadProfile(data.session?.user||null));
+db.auth.onAuthStateChange((e,s)=>{if(e==="SIGNED_IN"&&s?.user)loadProfile(s.user);if(e==="SIGNED_OUT")guest();});
+function newText(){target=texts[Math.floor(Math.random()*texts.length)];$("passage").innerHTML=[...target].map((c,i)=>`<span>${c===" "?"&nbsp;":esc(c)}</span>`).join("");}
+function reset(){clearInterval(timer);started=false;ended=false;left=+$("duration").value;$("time").textContent=left;$("wpm").textContent=0;$("accuracy").textContent="100%";$("xp").textContent=0;$("typing").value="";$("typing").disabled=false;$("result").style.display="none";$("state").textContent="Ready";newText();}
+function stats(){let v=$("typing").value,correct=0;for(let i=0;i<Math.min(v.length,target.length);i++)if(v[i]===target[i])correct++;let acc=v.length?Math.round(correct/v.length*100):100,wpm=Math.round(correct/5/Math.max((Date.now()-startAt)/60000,1/60000));$("wpm").textContent=wpm;$("accuracy").textContent=acc+"%";[...$("passage").children].forEach((el,i)=>el.className=i<v.length?(v[i]===target[i]?"correct":"wrong"):(i===v.length?"current":""));return {wpm,accuracy:acc,correct};}
+async function finish(){if(ended||!started)return;ended=true;clearInterval(timer);let s=stats(),earned=Math.max(5,Math.round(s.correct/5*10*s.accuracy/100));xp+=earned;runs++;best=Math.max(best,s.wpm);localStorage.trXp=xp;localStorage.trRuns=runs;localStorage.trBest=best;$("xp").textContent=earned;$("typing").disabled=true;$("state").textContent="Run complete";$("result").style.display="block";$("result").innerHTML=`<b>RUN COMPLETE — ${s.wpm} WPM</b><br>Accuracy: ${s.accuracy}%<br>+${earned} XP`;update();if(user)await saveScore(s);}
+$("typing").oninput=()=>{if(ended)return;if(!started){started=true;startAt=Date.now();$("state").textContent="Typing";timer=setInterval(()=>{left--;$("time").textContent=left;if(left<=0)finish();},1000);}stats();if($("typing").value.length>=target.length)finish();};
+$("restart").onclick=reset;$("finish").onclick=finish;$("duration").onchange=reset;
+async function saveScore(s){let {error}=await db.from("scores").insert({player_id:user.id,wpm:s.wpm,accuracy:s.accuracy,duration:+$("duration").value});if(error)say("Score save error: "+error.message);else say("Score saved!");let r=await db.from("profiles").update({xp,level:Math.floor(xp/100)+1}).eq("id",user.id);if(r.error)say("XP update error: "+r.error.message);refreshBoard();}
+async function refreshBoard(){$("leaderboard").textContent="Loading...";let {data:scores,error}=await db.from("scores").select("player_id,wpm,accuracy,created_at").order("wpm",{ascending:false}).limit(10);if(error){$("leaderboard").textContent="Leaderboard error: "+error.message;return;}if(!scores?.length){$("leaderboard").textContent="No scores yet. Be first!";return;}let ids=[...new Set(scores.map(s=>s.player_id))],p=await db.from("profiles").select("id,username").in("id",ids);if(p.error){$("leaderboard").textContent="Profile lookup error: "+p.error.message;return;}let names=Object.fromEntries((p.data||[]).map(x=>[x.id,x.username]));$("leaderboard").innerHTML=scores.map((s,i)=>`<div class="rank"><span>${["🥇","🥈","🥉"][i]||"#"+(i+1)} ${esc(names[s.player_id]||"Player")}</span><b>${s.wpm} WPM</b></div>`).join("");}
 $("refreshBoard").onclick=refreshBoard;
-
-/* ONLINE ROOMS */
-async function createRoom(){
- if(!currentUser){$("roomStatus").textContent="Login first to create a room.";return;}
- $("roomStatus").textContent="Creating room...";
- const code=Math.random().toString(36).slice(2,8).toUpperCase();
- const {data,error}=await db.from("rooms").insert({
-  room_code:code,host_id:currentUser.id,status:"waiting"
- }).select().single();
- if(error){$("roomStatus").textContent=error.message;return;}
- currentRoom=data;
- await db.from("room_players").insert({
-  room_id:data.id,player_id:currentUser.id
- });
- $("roomCode").value=code;
- $("roomStatus").textContent="Room "+code+" created. Share this code with your friend.";
- showRoomPlayers();
-}
-async function joinRoom(){
- if(!currentUser){$("roomStatus").textContent="Login first to join a room.";return;}
- const code=$("roomCode").value.trim().toUpperCase();
- if(!code){$("roomStatus").textContent="Enter a room code.";return;}
- $("roomStatus").textContent="Finding room...";
- const {data:room,error}=await db.from("rooms")
-  .select("*").eq("room_code",code).maybeSingle();
- if(error||!room){$("roomStatus").textContent="Room not found.";return;}
- if(room.status!=="waiting"){ $("roomStatus").textContent="This room is not waiting for players.";return;}
- const {error:joinError}=await db.from("room_players").insert({
-  room_id:room.id,player_id:currentUser.id
- });
- if(joinError&&joinError.code!=="23505"){
-  $("roomStatus").textContent=joinError.message;return;
- }
- currentRoom=room;
- $("roomStatus").textContent="Joined room "+code+" successfully!";
- showRoomPlayers();
-}
-async function showRoomPlayers(){
- if(!currentRoom)return;
- const {data,error}=await db.from("room_players")
-  .select("player_id,profiles(username)")
-  .eq("room_id",currentRoom.id);
- if(error){$("roomPlayers").textContent=error.message;return;}
- $("roomPlayers").textContent="Players in room: "+
-  (data||[]).map(p=>p.profiles?.username||"Player").join(", ");
-}
-$("createRoom").onclick=createRoom;
-$("joinRoom").onclick=joinRoom;
-
-/* REALTIME ROOM LOBBY UPDATES */
-let roomChannel=null;
-function subscribeRoom(){
- if(roomChannel){db.removeChannel(roomChannel);roomChannel=null;}
- if(!currentRoom)return;
- roomChannel=db.channel("room-"+currentRoom.id)
-  .on("postgres_changes",{
-   event:"*",schema:"public",table:"room_players",
-   filter:"room_id=eq."+currentRoom.id
-  },showRoomPlayers).subscribe();
-}
-const originalCreate=createRoom;
-createRoom=async()=>{await originalCreate();subscribeRoom();};
-const originalJoin=joinRoom;
-joinRoom=async()=>{await originalJoin();subscribeRoom();};
-
-/* NAVIGATION */
-document.querySelectorAll("nav button").forEach(b=>{
- b.onclick=()=>{
-  document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
-  b.classList.add("active");
-  const tab=b.dataset.tab;
-  const targetPanel={
-   solo:"gamePanel",
-   battle:"battlePanel",
-   leaderboard:"leaderPanel",
-   account:"accountPanel"
-  }[tab];
-  if(targetPanel)$(targetPanel).scrollIntoView({behavior:"smooth"});
- };
-});
-
-/* START */
-profile();
-reset();
-refreshBoard();
-</script>
-</body>
-</html>
+async function createRoom(){if(!user){$("roomStatus").textContent="Login first.";return;}let code=Math.random().toString(36).slice(2,8).toUpperCase(),r=await db.from("rooms").insert({room_code:code,host_id:user.id,status:"waiting"}).select().single();if(r.error){$("roomStatus").textContent=r.error.message;return;}room=r.data;let j=await db.from("room_players").insert({room_id:room.id,player_id:user.id});if(j.error){$("roomStatus").textContent=j.error.message;return;}$("roomCode").value=code;$("roomStatus").textContent="Room "+code+" created. Share the code.";watchRoom();showPlayers();}
+async function joinRoom(){if(!user){$("roomStatus").textContent="Login first.";return;}let code=$("roomCode").value.trim().toUpperCase(),r=await db.from("rooms").select("*").eq("room_code",code).maybeSingle();if(r.error||!r.data){$("roomStatus").textContent=r.error?.message||"Room not found.";return;}if(r.data.status!=="waiting"){$("roomStatus").textContent="Room is not waiting.";return;}let j=await db.from("room_players").insert({room_id:r.data.id,player_id:user.id});if(j.error&&j.error.code!=="23505"){$("roomStatus").textContent=j.error.message;return;}room=r.data;$("roomStatus").textContent="Joined room "+code;watchRoom();showPlayers();}
+async function showPlayers(){if(!room)return;let r=await db.from("room_players").select("player_id").eq("room_id",room.id);if(r.error){$("roomPlayers").textContent=r.error.message;return;}let ids=(r.data||[]).map(x=>x.player_id),p=await db.from("profiles").select("id,username").in("id",ids);let names=Object.fromEntries((p.data||[]).map(x=>[x.id,x.username]));$("roomPlayers").textContent="Players: "+ids.map(id=>names[id]||"Player").join(", ");}
+function watchRoom(){if(channel)db.removeChannel(channel);channel=db.channel("room-"+room.id).on("postgres_changes",{event:"*",schema:"public",table:"room_players",filter:"room_id=eq."+room.id},showPlayers).subscribe();}
+$("createRoom").onclick=createRoom;$("joinRoom").onclick=joinRoom;
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>$(b.dataset.tab).scrollIntoView({behavior:"smooth"}));
+update();reset();refreshBoard();
+</script></body></html>
