@@ -1,137 +1,763 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b18">
-<title>TypeRush — Typing Racing Arena</title>
+<title>TypeRush - Neon Racing</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#080b18;--panel:#11172b;--panel2:#171f38;--line:#293553;--cyan:#42e8ff;--pink:#ff3e9d;--purple:#9270ff;--green:#52f5a6;--text:#f3f6ff;--muted:#9aa8c7;--yellow:#ffe66d}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#19204a 0,transparent 35%),radial-gradient(circle at 90% 20%,#30143d 0,transparent 28%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
-button,input{font:inherit}button{cursor:pointer;border:0} .wrap{max-width:1180px;margin:auto;padding:18px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 22px;flex-wrap:wrap}.brand{font-size:25px;font-weight:1000;letter-spacing:1px}.brand span{color:var(--cyan);text-shadow:0 0 18px #42e8ff88}.tag{color:var(--muted);font-size:12px;letter-spacing:2px}.nav{display:flex;gap:8px;flex-wrap:wrap}.nav button,.secondary{background:#171f38;color:#dce6ff;border:1px solid var(--line);padding:10px 14px;border-radius:11px}.nav button.active,.primary{background:linear-gradient(100deg,#00cde8,#8b65ff);color:#07101e;font-weight:900;border:0}.hero{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:8px 0 18px;flex-wrap:wrap}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:3px;font-weight:900}.hero h1{font-size:clamp(27px,5vw,43px);margin:5px 0}.hero p{color:var(--muted);margin:0;max-width:650px}.grid{display:grid;grid-template-columns:1.45fr .8fr;gap:16px}.panel{background:linear-gradient(145deg,#141c33ed,#0e1428f2);border:1px solid var(--line);border-radius:19px;padding:18px;box-shadow:0 15px 45px #0005}.panel h2,.panel h3{margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:12px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.stat{background:#0a1022;border:1px solid #273451;border-radius:13px;padding:11px 13px;min-width:85px;flex:1}.stat b{display:block;font-size:22px;color:var(--cyan)}.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.track{height:9px;background:#28314a;border-radius:20px;overflow:hidden;margin:8px 0}.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--pink));transition:width .2s}.road-wrap{position:relative;overflow:hidden;border:1px solid #354267;border-radius:16px;background:#090d1b;margin:14px 0 16px;height:270px}.road{position:absolute;inset:0;background:linear-gradient(90deg,#10172a 0 17%,#30374a 17% 18%,#181e30 18% 82%,#30374a 82% 83%,#10172a 83%);}.road:before,.road:after{content:"";position:absolute;top:-100%;height:300%;width:7px;left:50%;transform:translateX(-50%);background:repeating-linear-gradient(to bottom,#e9f3ff 0 28px,transparent 28px 64px);opacity:.8}.road:after{left:34%;width:3px;opacity:.25;background:repeating-linear-gradient(to bottom,#aeb9d2 0 18px,transparent 18px 55px)}.road.moving:before,.road.moving:after{animation:roadmove .42s linear infinite}.road.moving.fast:before,.road.moving.fast:after{animation-duration:.2s}@keyframes roadmove{to{transform:translate(-50%,64px)}}.car{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);width:54px;height:91px;border-radius:17px 17px 12px 12px;background:linear-gradient(90deg,#00a9c8,#63f4ff 45%,#0785aa);box-shadow:0 0 22px #42e8ff99, inset 0 -10px 0 #064c70;border:2px solid #b6fbff;z-index:3}.car:before{content:"";position:absolute;top:17px;left:8px;width:34px;height:27px;border-radius:9px 9px 4px 4px;background:linear-gradient(140deg,#d9fbff,#315c87);border:2px solid #071b35}.car:after{content:"";position:absolute;bottom:10px;left:7px;width:36px;height:7px;background:#ff3e9d;box-shadow:0 0 12px #ff3e9d;border-radius:5px}.wheel{position:absolute;width:7px;height:22px;background:#070a12;border-radius:4px;top:27px}.wheel.l{left:-5px}.wheel.r{right:-5px}.traffic{position:absolute;top:-100px;width:45px;height:75px;border-radius:12px;background:linear-gradient(90deg,#a33178,#ff5aa9);border:2px solid #ffb2d9;box-shadow:0 0 18px #ff3e9d88;left:calc(50% - 115px);z-index:2}.traffic:before{content:"";position:absolute;top:13px;left:6px;width:29px;height:22px;background:#473c68;border-radius:6px}.traffic.one{left:calc(50% + 70px)}.traffic.two{left:calc(50% - 135px);top:-230px;transform:scale(.85)}.traffic.go{animation:traffic 3.5s linear infinite}@keyframes traffic{to{top:310px}}.road-label{position:absolute;top:12px;left:14px;z-index:4;color:#b7c4e5;font-size:11px;letter-spacing:2px}.boost{position:absolute;right:14px;top:12px;z-index:4;color:var(--yellow);font-size:12px;font-weight:900}.typing-box{background:#090f20;border:1px solid #2b3859;border-radius:14px;padding:15px;margin:12px 0}.target{font-size:20px;line-height:1.7;letter-spacing:.5px;min-height:58px;overflow-wrap:anywhere}.target .done{color:var(--green)}.target .next{color:var(--cyan);text-decoration:underline;text-underline-offset:5px}.target .pending{color:#7f8ba8}.typing-input{width:100%;background:#0c1429;color:white;border:1px solid #425477;border-radius:12px;padding:14px;outline:none}.typing-input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #42e8ff1c}.primary,.secondary{padding:11px 16px;border-radius:11px}.primary:disabled{opacity:.45;cursor:not-allowed}.pill{padding:6px 10px;border-radius:30px;background:#202a46;color:#b9c8e9;font-size:11px}.choice{display:flex;gap:8px;margin:12px 0}.choice button{flex:1}.choice button.selected{outline:2px solid var(--cyan);background:#143047;color:white}.hidden{display:none!important}.side-stack{display:grid;gap:14px}.notice{padding:11px;border-radius:11px;background:#102a32;border:1px solid #1f5963;color:#bff8ff;font-size:12px}.table{width:100%;border-collapse:collapse}.table td,.table th{text-align:left;padding:10px 7px;border-bottom:1px solid #283451;font-size:13px}.table th{color:var(--muted);font-weight:600}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}.field input{background:#0a1022;color:white;border:1px solid var(--line);padding:12px;border-radius:10px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e9faff;color:#07101e;padding:11px 17px;border-radius:12px;font-weight:800;z-index:20;box-shadow:0 8px 30px #0008;display:none}.footer{text-align:center;color:#6f7d9d;font-size:11px;padding:25px}
-@media(max-width:800px){.grid{grid-template-columns:1fr}.road-wrap{height:235px}.wrap{padding:13px}.nav{width:100%}.nav button{flex:1;padding:9px 7px;font-size:12px}.hero{align-items:start}.target{font-size:17px}}
+:root {
+  --bg:#080b18;
+  --panel:#121a30;
+  --cyan:#35f5ff;
+  --pink:#ff3cac;
+  --green:#b8ff55;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:radial-gradient(circle at top,#19264b,#080b18 65%);
+  color:white;
+  font-family:Arial,sans-serif;
+}
+header {
+  padding:18px;
+  border-bottom:1px solid #293655;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo {
+  color:var(--cyan);
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+main {max-width:1050px;margin:auto;padding:18px}
+.panel {
+  background:var(--panel);
+  border:1px solid #304166;
+  padding:18px;
+  border-radius:16px;
+  margin-bottom:16px;
+}
+h1 {font-size:clamp(26px,5vw,40px)}
+h2 {color:var(--cyan);font-size:20px}
+.muted {color:#a5b2d1;line-height:1.5}
+.controls {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+select,input {
+  background:#080e20;
+  color:white;
+  border:1px solid #46577f;
+  border-radius:9px;
+  padding:12px;
+  min-width:120px;
+}
+button {
+  border:0;
+  border-radius:9px;
+  padding:12px 17px;
+  color:white;
+  background:linear-gradient(110deg,#00cce8,#8b4dff);
+  font-weight:bold;
+  cursor:pointer;
+}
+button:disabled {opacity:.4}
+.secondary {background:#263451}
+.field {display:grid;gap:7px;color:#a5b2d1;font-size:13px}
+.track {
+  background:#202a40;
+  border:2px solid #405171;
+  border-radius:14px;
+  padding:10px;
+  overflow:hidden;
+}
+.lane {
+  height:61px;
+  border-bottom:1px dashed #64718c;
+  position:relative;
+  display:flex;
+  align-items:center;
+  background:repeating-linear-gradient(90deg,transparent 0 75px,#ffffff0b 76px 78px);
+}
+.lane:last-child {border-bottom:0}
+.lane-name {
+  width:68px;
+  flex-shrink:0;
+  color:#b3bfd9;
+  font-size:10px;
+  font-weight:bold;
+}
+.car {
+  position:absolute;
+  left:68px;
+  width:57px;
+  height:37px;
+  border-radius:12px 17px 8px 8px;
+  background:var(--car);
+  display:grid;
+  place-items:center;
+  font-size:23px;
+  box-shadow:0 0 15px var(--car);
+  transition:left .15s linear;
+}
+.finish {
+  position:absolute;
+  right:10px;
+  height:100%;
+  width:9px;
+  background:repeating-linear-gradient(0deg,white 0 8px,#111 8px 16px);
+}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  margin-top:15px;
+}
+.stat {
+  background:#080e20;
+  padding:12px;
+  border-radius:10px;
+  text-align:center;
+}
+.stat b {
+  display:block;
+  color:var(--green);
+  font-size:22px;
+}
+.stat small {color:#a5b2d1}
+.prompt {
+  font-size:clamp(20px,4vw,28px);
+  font-weight:bold;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+  min-height:45px;
+}
+#typing {
+  width:100%;
+  font-size:19px;
+  margin:12px 0;
+  border-color:var(--cyan);
+}
+.progress {
+  height:8px;
+  background:#34405b;
+  border-radius:10px;
+  overflow:hidden;
+  margin-top:12px;
+}
+.progress span {
+  display:block;
+  width:0;
+  height:100%;
+  background:linear-gradient(90deg,var(--cyan),var(--pink));
+}
+.notice {color:#ffce70;min-height:22px}
+.result {color:var(--green);font-size:18px;font-weight:bold;line-height:1.8}
+table {width:100%;border-collapse:collapse}
+td,th {padding:10px;text-align:left;border-bottom:1px solid #34405b}
+@media(max-width:600px) {
+  main {padding:10px}
+  .stats {grid-template-columns:repeat(2,1fr)}
+  .panel {padding:13px}
+  .lane {height:54px}
+  .car {width:45px;height:32px}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
+
 <header>
-  <div><div class="brand">TYPE<span>RUSH</span> <small style="font-size:10px;color:#ff4eaa">ARENA</small></div><div class="tag">TYPE FAST. RACE FORWARD.</div></div>
-  <nav class="nav">
-    <button class="active" data-page="race">Racing</button><button data-page="typing">Typing</button><button data-page="leaderboard">Leaderboard</button><button data-page="account">Account</button><button data-page="multiplayer">Multiplayer</button>
-  </nav>
+  <div class="logo">⚡ TYPERUSH</div>
+  <div id="authStatus" class="muted">Guest mode</div>
 </header>
 
-<section id="page-race">
-  <div class="hero"><div><div class="eyebrow">NEW GAME MODE / 02</div><h1>Typing Car Racing <span style="color:var(--cyan)">2D</span></h1><p>Your car drives straight ahead. Type words or sentences to accelerate, build a streak and hit Nitro. No steering required.</p></div><span class="pill">STRAIGHT HIGHWAY • KEYBOARD RACE</span></div>
-  <div class="grid">
-    <main class="panel">
-      <div class="row between"><h2>🏁 Highway Run</h2><span class="pill" id="raceStatus">READY TO RACE</span></div>
-      <div class="row">
-        <div class="stat"><b id="speed">0</b><span>Speed km/h</span></div><div class="stat"><b id="distance">0.0</b><span>Distance km</span></div><div class="stat"><b id="raceWpm">0</b><span>Typing WPM</span></div><div class="stat"><b id="raceTime">60</b><span>Seconds</span></div>
-      </div>
-      <div class="road-wrap"><div class="road" id="road"><div class="road-label">NEON HIGHWAY / 01</div><div class="boost" id="boostLabel">NITRO 0%</div><div class="traffic one" id="traffic1"></div><div class="traffic two" id="traffic2"></div><div class="car"><i class="wheel l"></i><i class="wheel r"></i></div></div></div>
-      <div class="row between"><div class="small muted">Race progress</div><b id="progressText">0 / 5 km</b></div><div class="track"><i id="raceProgress"></i></div>
-      <div class="row between"><h3 style="margin:8px 0">Type to accelerate</h3><span class="pill" id="streakLabel">🔥 0 streak</span></div>
-      <div class="choice"><button class="secondary selected" id="wordMode">Word mode</button><button class="secondary" id="sentenceMode">Sentence mode</button></div>
-      <div class="typing-box"><div id="racePrompt" class="target"><span class="pending">Press START RACE to begin…</span></div><input id="raceInput" class="typing-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the word or sentence here…" disabled></div>
-      <div class="row"><button class="primary" id="startRace">START RACE</button><button class="secondary" id="resetRace">Reset</button><span class="muted small" id="raceHint">Correct typing increases your speed.</span></div>
-      <div class="notice" style="margin-top:13px">⚡ Correct keystrokes build speed. Complete words/sentences to gain Nitro. A wrong character breaks your streak. The car always stays in its lane and drives forward.</div>
-    </main>
-    <aside class="side-stack">
-      <div class="panel"><h3>🏆 Race results</h3><div class="row"><div class="stat"><b id="resultWpm">—</b><span>WPM</span></div><div class="stat"><b id="resultAcc">—</b><span>Accuracy</span></div></div><div class="row" style="margin-top:12px"><div class="stat"><b id="resultDist">—</b><span>Distance km</span></div><div class="stat"><b id="resultScore">—</b><span>Score</span></div></div><p class="muted small" id="resultMessage">Finish a race to see your result.</p></div>
-      <div class="panel"><h3>🎮 How to play</h3><ol class="muted small" style="line-height:1.9;padding-left:18px"><li>Choose Word or Sentence mode.</li><li>Tap Start Race.</li><li>Type the displayed text accurately.</li><li>Complete text to charge Nitro.</li><li>Reach 5 km before time runs out!</li></ol></div>
-      <div class="panel"><h3>🚀 Your best</h3><div class="row between"><span class="muted small">Local best distance</span><b id="bestDistance">0.0 km</b></div><div class="row between"><span class="muted small">Best WPM</span><b id="bestWpm">0</b></div></div>
-    </aside>
+<main>
+
+<section class="panel">
+  <h1>Race With Your <span style="color:#ff3cac">Typing Speed!</span></h1>
+  <p class="muted">Type faster. Drive faster. Beat four opponents!</p>
+
+  <div class="controls">
+    <label class="field">
+      Typing sequence
+      <select id="sequence">
+        <option value="word">Words only</option>
+        <option value="sentence">Sentences only</option>
+        <option value="alternate">Alternate</option>
+        <option value="random">Random mix</option>
+      </select>
+    </label>
+
+    <label class="field">
+      Race time
+      <select id="duration">
+        <option value="1" selected>1 Minute</option>
+        <option value="2">2 Minutes</option>
+        <option value="3">3 Minutes</option>
+        <option value="5">5 Minutes</option>
+        <option value="10">10 Minutes</option>
+      </select>
+    </label>
+
+    <button id="startBtn">START RACE</button>
+    <button class="secondary" id="resetBtn">RESET</button>
   </div>
 </section>
 
-<section id="page-typing" class="hidden">
- <div class="hero"><div><div class="eyebrow">CLASSIC MODE</div><h1>Typing Arena</h1><p>Practice your speed and accuracy. Save your best runs to the leaderboard when logged in.</p></div></div>
- <div class="panel"><div class="row between"><h2>⌨️ Typing Test</h2><span class="pill">SOLO PRACTICE</span></div><div class="choice" id="durationChoices"><button class="secondary selected" data-duration="30">30 sec</button><button class="secondary" data-duration="60">60 sec</button><button class="secondary" data-duration="120">120 sec</button></div><div class="row"><div class="stat"><b id="testWpm">0</b><span>WPM</span></div><div class="stat"><b id="testAcc">100%</b><span>Accuracy</span></div><div class="stat"><b id="testTime">30</b><span>Seconds left</span></div></div><div class="typing-box"><div class="target" id="testPrompt"></div><input class="typing-input" id="testInput" placeholder="Start typing here…" autocomplete="off" spellcheck="false"></div><div class="row"><button class="primary" id="restartTest">New test</button><span class="muted small" id="testMessage">Start typing to begin.</span></div></div>
+<section class="panel">
+  <h2>🏁 Racing Track</h2>
+
+  <div class="track">
+    <div class="lane">
+      <span class="lane-name">YOU</span>
+      <div class="car" id="car0" style="--car:#35f5ff">🏎️</div>
+      <span class="finish"></span>
+    </div>
+    <div class="lane">
+      <span class="lane-name">RIVAL 1</span>
+      <div class="car" id="car1" style="--car:#ff3cac">🚗</div>
+      <span class="finish"></span>
+    </div>
+    <div class="lane">
+      <span class="lane-name">RIVAL 2</span>
+      <div class="car" id="car2" style="--car:#b8ff55">🚙</div>
+      <span class="finish"></span>
+    </div>
+    <div class="lane">
+      <span class="lane-name">RIVAL 3</span>
+      <div class="car" id="car3" style="--car:#ffad42">🏎️</div>
+      <span class="finish"></span>
+    </div>
+    <div class="lane">
+      <span class="lane-name">RIVAL 4</span>
+      <div class="car" id="car4" style="--car:#a78bfa">🚕</div>
+      <span class="finish"></span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="time">01:00</b><small>TIME LEFT</small></div>
+    <div class="stat"><b id="wpm">0</b><small>WPM</small></div>
+    <div class="stat"><b id="accuracy">100%</b><small>ACCURACY</small></div>
+    <div class="stat"><b id="nitro">0</b><small>NITRO</small></div>
+  </div>
+
+  <div class="progress"><span id="bar"></span></div>
 </section>
 
-<section id="page-leaderboard" class="hidden">
- <div class="hero"><div><div class="eyebrow">GLOBAL RANKINGS</div><h1>Leaderboard</h1><p>Top typing scores saved in the TypeRush database.</p></div><button class="secondary" id="refreshBoard">↻ Refresh</button></div>
- <div class="panel"><table class="table"><thead><tr><th>Rank</th><th>Player</th><th>WPM</th><th>Accuracy</th><th>Mode</th></tr></thead><tbody id="leaderRows"><tr><td colspan="5" class="muted">Loading leaderboard…</td></tr></tbody></table><p class="muted small" id="boardNote">Sign in and complete a run to submit a score.</p></div>
+<section class="panel">
+  <h2>⌨️ Type Below To Drive</h2>
+  <p class="muted" id="modeLabel">Waiting for race...</p>
+
+  <div class="prompt" id="prompt">Press START RACE to begin!</div>
+
+  <input
+    id="typing"
+    type="text"
+    placeholder="Start typing here..."
+    autocomplete="off"
+    autocapitalize="off"
+    spellcheck="false"
+    disabled
+  >
+
+  <div class="controls">
+    <button class="secondary" id="nitroBtn" disabled>⚡ USE NITRO</button>
+    <span id="streak" class="muted">Streak: 0</span>
+  </div>
+
+  <p id="message" class="notice">Choose your settings and start!</p>
+  <div id="result" class="result"></div>
 </section>
 
-<section id="page-account" class="hidden">
- <div class="hero"><div><div class="eyebrow">PLAYER ID</div><h1>Account</h1><p>Create an account to save your scores and player name.</p></div></div>
- <div class="grid"><div class="panel"><h2 id="authHeading">Create your account</h2><div class="choice"><button class="secondary selected" id="signupTab">Sign up</button><button class="secondary" id="loginTab">Log in</button></div>
- <div class="field" id="usernameField"><label>Username (signup only)</label><input id="username" maxlength="18" placeholder="e.g. NeonRacer"></div>
- <div class="field"><label>Email</label><input id="email" type="email" placeholder="you@example.com"></div><div class="field"><label>Password</label><input id="password" type="password" placeholder="At least 6 characters"></div>
- <button class="primary" id="authButton">Create account</button><button class="secondary hidden" id="logoutButton" style="margin-left:7px">Log out</button><p id="authMessage" class="muted small">Login requires only email and password. Username is only for signup.</p></div>
- <div class="panel"><h3>👤 Player profile</h3><div class="stat"><b id="profileName">Guest Player</b><span>Display name</span></div><p class="muted small" id="profileEmail">Not logged in</p><p class="muted small">Your saved scores are linked to your Supabase account.</p></div></div>
+<section class="panel">
+  <h2>👤 Account</h2>
+  <p class="muted">Login to save your race scores.</p>
+
+  <div class="controls">
+    <input id="email" type="email" placeholder="Email">
+    <input id="password" type="password" placeholder="Password">
+    <button id="signup" class="secondary">SIGN UP</button>
+    <button id="login">LOGIN</button>
+    <button id="logout" class="secondary">LOG OUT</button>
+  </div>
+
+  <p id="accountMsg" class="notice"></p>
+
+  <h2>🏆 Leaderboard</h2>
+  <button id="refreshBoard" class="secondary">REFRESH</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Player</th>
+        <th>WPM</th>
+        <th>Accuracy</th>
+        <th>Score</th>
+      </tr>
+    </thead>
+    <tbody id="board">
+      <tr><td colspan="4">No scores loaded.</td></tr>
+    </tbody>
+  </table>
 </section>
 
-<section id="page-multiplayer" class="hidden">
- <div class="hero"><div><div class="eyebrow">PLAY WITH FRIENDS</div><h1>Multiplayer Lobby</h1><p>Create a room code and invite friends. Room presence is a lobby feature; synchronized head-to-head racing can be added as the next backend upgrade.</p></div></div>
- <div class="grid"><div class="panel"><h2>🌐 Race room</h2><div class="field"><label>Room code</label><input id="roomCode" maxlength="8" placeholder="Enter friend’s room code"></div><div class="row"><button class="primary" id="createRoom">Create room</button><button class="secondary" id="joinRoom">Join room</button></div><p class="muted small" id="roomMessage">Log in to create or join a room.</p></div><div class="panel"><h3>Players in room</h3><div id="roomPlayers" class="muted small">No room joined.</div></div></div>
-</section>
-<div class="footer">TYPERUSH ARENA • DRIVE FORWARD WITH EVERY KEYSTROKE</div>
-</div>
-<div class="toast" id="toast"></div>
+</main>
 
 <script>
-/* Supabase browser credentials supplied for this project. Never put a service-role key here. */
-const SUPABASE_URL = "https://pkertyofqlbxxotlxptz.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_bpFIwBk8OUeYtdORlpoD7A_aipRRi6a";
-const db = window.supabase?.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+/* SUPABASE CONFIG */
+const SUPABASE_URL =
+"https://pkertyofqlbxxotlxptz.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_bpFIwBk8OUeYtdORlpoD7A_aipRRi6a";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
 const $ = id => document.getElementById(id);
-function toast(msg){const el=$("toast");el.textContent=msg;el.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display="none",2600)}
-function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-let currentUser=null, playerName="Guest Player", authMode="signup", currentRoom=null, roomChannel=null;
 
-document.querySelectorAll(".nav button").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b===btn));document.querySelectorAll("section[id^='page-']").forEach(p=>p.classList.add("hidden"));$("page-"+btn.dataset.page).classList.remove("hidden");if(btn.dataset.page==="leaderboard")loadLeaderboard()}));
+/* TEXT LIBRARY */
+const words = [
+"bright","rocket","silver","thunder","galaxy",
+"rhythm","victory","pixel","turbo","neon",
+"forest","planet","energy","quick","clever",
+"orange","window","future","dream","light",
+"speed","power","cosmic","typing","racing",
+"champion","focus","accurate","success","drive"
+];
 
-/* Authentication: username is requested only at signup. Login is email + password. */
-function setAuthMode(mode){authMode=mode;const signup=mode==="signup";$("signupTab").classList.toggle("selected",signup);$("loginTab").classList.toggle("selected",!signup);$("usernameField").classList.toggle("hidden",!signup);$("authHeading").textContent=signup?"Create your account":"Welcome back";$("authButton").textContent=signup?"Create account":"Log in";$("authMessage").textContent=signup?"Choose a username, email and password.":"Login requires only email and password."}
-$("signupTab").onclick=()=>setAuthMode("signup");$("loginTab").onclick=()=>setAuthMode("login");
-$("authButton").onclick=async()=>{if(!db){$("authMessage").textContent="Supabase library did not load. Check your internet connection.";return}const email=$("email").value.trim(),password=$("password").value,username=$("username").value.trim();if(!email||!password){$("authMessage").textContent="Please enter email and password.";return}if(authMode==="signup"){if(!username){$("authMessage").textContent="Please enter a username for signup.";return}const {data,error}=await db.auth.signUp({email,password,options:{data:{username}}});if(error){$("authMessage").textContent=error.message;return}if(data.session){toast("Account created!")}else{$("authMessage").textContent="Account created. Check your email to confirm, then log in.";return}}else{const {error}=await db.auth.signInWithPassword({email,password});if(error){$("authMessage").textContent=error.message;return}}};
-$("logoutButton").onclick=async()=>{await db?.auth.signOut();toast("Logged out")};
-async function updateAuthUI(user){currentUser=user||null;$("logoutButton").classList.toggle("hidden",!user);$("authButton").classList.toggle("hidden",!!user);$("signupTab").classList.toggle("hidden",!!user);$("loginTab").classList.toggle("hidden",!!user);$("usernameField").classList.add("hidden");$("profileEmail").textContent=user?user.email:"Not logged in";playerName=user?.user_metadata?.username||("Player_"+(user?.id||"").slice(0,5))||"Guest Player";$("profileName").textContent=playerName;$("authMessage").textContent=user?"You are logged in. Your scores can be saved.":"Login requires only email and password.";if(user){setAuthMode("login")} }
-if(db){db.auth.getSession().then(({data})=>updateAuthUI(data.session?.user));db.auth.onAuthStateChange((_event,session)=>updateAuthUI(session?.user));}
+const sentences = [
+"Fast fingers turn every keystroke into speed.",
+"Practice makes your typing stronger every day.",
+"Stay focused and race toward the finish line.",
+"Accuracy is more important than random speed.",
+"Neon lights glow across the cyber racing track.",
+"A quick learner can become a typing champion.",
+"Every correct letter moves your racing car forward."
+];
 
-/* Racing game: straight-only driving; typing is the accelerator. */
-const words=["velocity","turbo","neon","engine","racing","victory","thunder","highway","rocket","speed","nitro","future","drift","power","laser","legend","rapid","boost","motion","driver","cosmic","lightning","champion","adventure"];
-const sentences=["Speed is nothing without control.","Every keystroke moves you forward.","The neon highway leads to victory.","Practice makes every racer faster.","Stay focused and reach the finish line.","Fast fingers create a faster future.","Keep typing and never stop moving."];
-let raceMode="words",raceActive=false,raceTimer=null,raceStart=0,raceLeft=60,raceDistance=0,raceSpeed=0,raceChars=0,raceErrors=0,raceStreak=0,nitro=0,raceTarget="",raceTyped="",raceWpmValue=0,raceElapsed=0;
-function nextTarget(){raceTarget=raceMode==="words"?words[Math.floor(Math.random()*words.length)]:sentences[Math.floor(Math.random()*sentences.length)];raceTyped="";renderTarget()}
-function renderTarget(){const out=$("racePrompt");if(!raceTarget){out.innerHTML='<span class="pending">Press START RACE to begin…</span>';return}if(raceMode==="words"){out.innerHTML=`<span class="done">${escapeHtml(raceTyped)}</span><span class="next">${escapeHtml(raceTarget.slice(raceTyped.length, raceTyped.length+1))}</span><span class="pending">${escapeHtml(raceTarget.slice(raceTyped.length+1))}</span>`}else{out.innerHTML=`<span class="done">${escapeHtml(raceTyped)}</span><span class="next">${escapeHtml(raceTarget.slice(raceTyped.length,raceTyped.length+1))}</span><span class="pending">${escapeHtml(raceTarget.slice(raceTyped.length+1))}</span>`}}
-function setRaceMode(mode){if(raceActive)return;raceMode=mode;$("wordMode").classList.toggle("selected",mode==="words");$("sentenceMode").classList.toggle("selected",mode==="sentences");$("raceHint").textContent=mode==="words"?"Type each word, then press space.":"Type the complete sentence exactly.";nextTarget()}
-$("wordMode").onclick=()=>setRaceMode("words");$("sentenceMode").onclick=()=>setRaceMode("sentences");
-function resetRace(){clearInterval(raceTimer);raceActive=false;raceLeft=60;raceDistance=0;raceSpeed=0;raceChars=0;raceErrors=0;raceStreak=0;nitro=0;raceWpmValue=0;raceElapsed=0;raceTarget="";raceTyped="";$("raceInput").value="";$("raceInput").disabled=true;$("road").classList.remove("moving","fast");$("traffic1").classList.remove("go");$("traffic2").classList.remove("go");$("raceStatus").textContent="READY TO RACE";$("raceTime").textContent="60";$("speed").textContent="0";$("distance").textContent="0.0";$("raceWpm").textContent="0";$("raceProgress").style.width="0%";$("progressText").textContent="0 / 5 km";$("streakLabel").textContent="🔥 0 streak";$("boostLabel").textContent="NITRO 0%";$("racePrompt").innerHTML='<span class="pending">Press START RACE to begin…</span>'}
-$("resetRace").onclick=resetRace;
-function startRace(){if(raceActive)return;resetRace();raceActive=true;raceStart=Date.now();raceLeft=60;raceTarget="";nextTarget();$("raceInput").disabled=false;$("raceInput").value="";$("raceInput").focus();$("raceStatus").textContent="RACING";$("road").classList.add("moving");$("traffic1").classList.add("go");$("traffic2").classList.add("go");raceTimer=setInterval(tickRace,100)}
-$("startRace").onclick=startRace;
-function tickRace(){if(!raceActive)return;raceElapsed=(Date.now()-raceStart)/1000;raceLeft=Math.max(0,60-raceElapsed);const base=Math.min(240,Math.round(raceSpeed));raceDistance+=base/3600*.1*(nitro>0?1.75:1);if(nitro>0)nitro=Math.max(0,nitro-0.18);raceWpmValue=raceElapsed>0?Math.round((raceChars/5)/(raceElapsed/60)):0;$("raceTime").textContent=Math.ceil(raceLeft);$("speed").textContent=base;$("distance").textContent=raceDistance.toFixed(2);$("raceWpm").textContent=raceWpmValue;$("raceProgress").style.width=Math.min(100,raceDistance/5*100)+"%";$("progressText").textContent=raceDistance.toFixed(2)+" / 5 km";$("streakLabel").textContent="🔥 "+raceStreak+" streak";$("boostLabel").textContent="NITRO "+Math.round(nitro)+"%";$("road").classList.toggle("fast",base>100||nitro>20);if(raceDistance>=5){endRace(true);return}if(raceLeft<=0){endRace(false)}}
-$("raceInput").addEventListener("input",e=>{if(!raceActive)return;const val=e.target.value;const expected=raceTarget;let correct=0;for(let i=0;i<Math.min(val.length,expected.length);i++){if(val[i]===expected[i])correct++;else break}const newlyTyped=Math.max(0,correct-raceTyped.length);if(val.length>raceTyped.length&&val.slice(0,raceTyped.length)===raceTyped){const ch=val.slice(raceTyped.length);if(expected.startsWith(val)){raceChars+=ch.length;raceStreak+=ch.length;raceSpeed=Math.min(240,45+raceStreak*2.4+raceWpmValue*.55);if(raceStreak>0&&raceStreak%12===0)nitro=Math.min(100,nitro+22)}else{raceErrors++;raceStreak=0;raceSpeed=Math.max(25,raceSpeed-18)}}else if(!expected.startsWith(val)){raceErrors++;raceStreak=0;raceSpeed=Math.max(25,raceSpeed-12)}raceTyped=val;renderTarget();if(val===expected||(raceMode==="words"&&val.trim()===expected)){if(raceMode==="words"){}nitro=Math.min(100,nitro+18);raceSpeed=Math.min(240,raceSpeed+22);raceStreak+=4;nextTarget();e.target.value=""}else if(raceMode==="words"&&val.endsWith(" ")){e.target.value=val.trimEnd()}});
-function endRace(won){if(!raceActive)return;raceActive=false;clearInterval(raceTimer);$("raceInput").disabled=true;$("road").classList.remove("moving","fast");$("traffic1").classList.remove("go");$("traffic2").classList.remove("go");$("raceStatus").textContent=won?"FINISHED!":"TIME UP";const acc=raceChars+raceErrors?Math.round(raceChars/(raceChars+raceErrors)*100):100;const score=Math.round(raceWpmValue*acc/100+raceDistance*100);$("resultWpm").textContent=raceWpmValue;$("resultAcc").textContent=acc+"%";$("resultDist").textContent=raceDistance.toFixed(2);$("resultScore").textContent=score;$("resultMessage").textContent=won?"🏆 Finish line crossed! Excellent driving.":"Good run! Practice to reach 5 km next time.";const best=Number(localStorage.getItem("tr_best_distance")||0),bestW=Number(localStorage.getItem("tr_best_wpm")||0);localStorage.setItem("tr_best_distance",Math.max(best,raceDistance).toFixed(2));localStorage.setItem("tr_best_wpm",Math.max(bestW,raceWpmValue));updateBest();saveScore(raceWpmValue,acc,raceMode==="words"?"Car Words":"Car Sentences",score)}
-function updateBest(){$("bestDistance").textContent=(localStorage.getItem("tr_best_distance")||"0.0")+" km";$("bestWpm").textContent=localStorage.getItem("tr_best_wpm")||"0"}updateBest();
+/* GAME VARIABLES */
+let running = false;
+let startTime = 0;
+let endTime = 0;
+let totalSeconds = 60;
+let lastTick = 0;
+let lastInput = 0;
+let animation = 0;
 
-/* Classic typing practice */
-const practiceText=["Typing faster starts with a calm mind and steady fingers. Keep your eyes on the screen and let every word flow naturally.","The future belongs to people who keep learning and improving every single day. Practice a little and become better with every attempt.","A quick brown fox jumps over the lazy dog. This sentence uses every letter and is useful for typing practice."];
-let testDuration=30,testActive=false,testStart=0,testTimer=null,testTextValue="",testCorrect=0,testWrong=0;
-function newTest(){clearInterval(testTimer);testActive=false;testStart=0;testCorrect=0;testWrong=0;testTextValue=practiceText[Math.floor(Math.random()*practiceText.length)];$("testInput").value="";$("testInput").disabled=false;$("testTime").textContent=testDuration;$("testWpm").textContent="0";$("testAcc").textContent="100%";$("testMessage").textContent="Start typing to begin.";$("testPrompt").textContent=testTextValue}
-document.querySelectorAll("[data-duration]").forEach(b=>b.onclick=()=>{testDuration=Number(b.dataset.duration);document.querySelectorAll("[data-duration]").forEach(x=>x.classList.toggle("selected",x===b));newTest()});
-$("restartTest").onclick=newTest;$("testInput").addEventListener("input",e=>{if(!testActive){testActive=true;testStart=Date.now();testTimer=setInterval(()=>{const left=Math.max(0,testDuration-(Date.now()-testStart)/1000);$("testTime").textContent=Math.ceil(left);if(left<=0)finishTest()},100)}const v=e.target.value;testCorrect=0;testWrong=0;for(let i=0;i<v.length;i++){if(v[i]===testTextValue[i])testCorrect++;else testWrong++}const elapsed=Math.max(1,(Date.now()-testStart)/60000);$("testWpm").textContent=Math.round((testCorrect/5)/elapsed);$("testAcc").textContent=Math.round(testCorrect/Math.max(1,testCorrect+testWrong)*100)+"%";if(v===testTextValue)finishTest()});
-function finishTest(){if(!testActive)return;testActive=false;clearInterval(testTimer);$("testInput").disabled=true;const elapsed=Math.max(1,(Date.now()-testStart)/60000),wpm=Math.round((testCorrect/5)/elapsed),acc=Math.round(testCorrect/Math.max(1,testCorrect+testWrong)*100);$("testMessage").textContent=`Test complete — ${wpm} WPM at ${acc}% accuracy.`;saveScore(wpm,acc,"Typing Practice",wpm*acc/100)}
-newTest();
+let playerPosition = 0;
+let opponents = [0,0,0,0];
 
-/* Scores and leaderboard. Assumes the existing scores table has user_id, username, wpm, accuracy, mode, score. */
-async function saveScore(wpm,accuracy,mode,score){if(!db||!currentUser){toast("Race saved locally. Log in to submit to leaderboard.");return}try{const {error}=await db.from("scores").insert({user_id:currentUser.id,username:playerName,wpm,accuracy,mode,score:Math.round(score)});if(error)throw error;toast("Score submitted to leaderboard!")}catch(err){console.warn(err);toast("Could not save score. Check Supabase scores table/RLS.")}}
-async function loadLeaderboard(){if(!db){$("leaderRows").innerHTML='<tr><td colspan="5">Database connection unavailable.</td></tr>';return}$("leaderRows").innerHTML='<tr><td colspan="5">Loading…</td></tr>';const {data,error}=await db.from("scores").select("username,wpm,accuracy,mode,created_at").order("wpm",{ascending:false}).limit(20);if(error){$("leaderRows").innerHTML='<tr><td colspan="5" class="muted">Leaderboard unavailable. Check scores table and RLS policies.</td></tr>';return}if(!data?.length){$("leaderRows").innerHTML='<tr><td colspan="5" class="muted">No scores yet. Be the first racer!</td></tr>';return}$("leaderRows").innerHTML=data.map((r,i)=>`<tr><td>${i+1}</td><td>${escapeHtml(r.username||"Player")}</td><td>${Number(r.wpm)||0}</td><td>${Number(r.accuracy)||0}%</td><td>${escapeHtml(r.mode||"Typing")}</td></tr>`).join("")}
-$("refreshBoard").onclick=loadLeaderboard;
+let correctChars = 0;
+let typedChars = 0;
+let completedTexts = 0;
+let streak = 0;
+let nitro = 0;
+let modeStep = 0;
 
-/* Simple room presence/lobby. This is not yet a synchronized live race. */
-async function enterRoom(code){if(!db||!currentUser){$("roomMessage").textContent="Please log in first.";return}if(roomChannel){await db.removeChannel(roomChannel);roomChannel=null}currentRoom=code.toUpperCase();$("roomCode").value=currentRoom;$("roomMessage").textContent="Connecting to room "+currentRoom+"…";roomChannel=db.channel("room-"+currentRoom,{config:{presence:{key:currentUser.id}}});roomChannel.on("presence",{event:"sync"},()=>{const state=roomChannel.presenceState();const players=Object.values(state).flat();$("roomPlayers").innerHTML=players.length?players.map(p=>`<div class="row between" style="padding:8px;border-bottom:1px solid #293553"><span>👤 ${escapeHtml(p.username||"Player")}</span><span class="pill">ONLINE</span></div>`).join(""):"Waiting for players…"}).subscribe(async status=>{if(status==="SUBSCRIBED"){await roomChannel.track({username:playerName,online_at:new Date().toISOString()});$("roomMessage").textContent="Room "+currentRoom+" connected. Share this code with a friend.";}})}
-$("createRoom").onclick=()=>{if(!currentUser){toast("Log in first");return}const code=Math.random().toString(36).slice(2,8).toUpperCase();enterRoom(code)};
-$("joinRoom").onclick=()=>{const code=$("roomCode").value.trim();if(!code){toast("Enter a room code");return}enterRoom(code)};
+let currentText = "";
+let currentType = "word";
 
-if(!db){$("authMessage").textContent="Supabase JS not loaded. Check internet connection."}
+/* HELPERS */
+function formatTime(seconds) {
+  seconds = Math.max(0,Math.floor(seconds));
+  return String(Math.floor(seconds/60)).padStart(2,"0")
+  + ":" +
+  String(seconds%60).padStart(2,"0");
+}
+
+function renderCars() {
+  const positions = [playerPosition,...opponents];
+
+  positions.forEach((position,index) => {
+    $("car"+index).style.left =
+      `calc(68px + (100% - 145px) * ${Math.min(1,position)})`;
+  });
+}
+
+function choosePrompt() {
+  const sequence = $("sequence").value;
+  let type;
+
+  if(sequence === "word") {
+    type = "word";
+  } else if(sequence === "sentence") {
+    type = "sentence";
+  } else if(sequence === "alternate") {
+    type = modeStep++ % 2 ? "sentence" : "word";
+  } else {
+    type = Math.random() < .5 ? "word" : "sentence";
+  }
+
+  currentType = type;
+
+  currentText = type === "word"
+    ? words[Math.floor(Math.random()*words.length)]
+    : sentences[Math.floor(Math.random()*sentences.length)];
+
+  $("prompt").textContent = currentText;
+  $("typing").value = "";
+  $("typing").dataset.previous = "";
+
+  $("modeLabel").textContent =
+    type === "word" ? "WORD CHALLENGE" : "SENTENCE CHALLENGE";
+
+  $("typing").focus();
+}
+
+/* START RACE */
+function startRace() {
+  if(running) return;
+
+  running = true;
+
+  totalSeconds = Number($("duration").value)*60;
+
+  startTime = Date.now();
+  endTime = startTime + totalSeconds*1000;
+  lastTick = startTime;
+  lastInput = startTime;
+
+  playerPosition = 0;
+  opponents = [0,0,0,0];
+
+  correctChars = 0;
+  typedChars = 0;
+  completedTexts = 0;
+  streak = 0;
+  nitro = 0;
+  modeStep = 0;
+
+  $("result").textContent = "";
+  $("message").textContent = "GO! Type accurately and beat the rivals.";
+  $("typing").disabled = false;
+  $("startBtn").disabled = true;
+  $("nitroBtn").disabled = false;
+
+  $("nitro").textContent = "0";
+  $("wpm").textContent = "0";
+  $("accuracy").textContent = "100%";
+
+  choosePrompt();
+  cancelAnimationFrame(animation);
+  gameLoop();
+}
+
+/* GAME LOOP */
+function gameLoop() {
+  if(!running) return;
+
+  const now = Date.now();
+  const dt = Math.min(.1,(now-lastTick)/1000);
+  lastTick = now;
+
+  const remaining = Math.max(0,(endTime-now)/1000);
+  const elapsed = Math.max(1,(now-startTime)/60000);
+
+  const wpm = Math.round((correctChars/5)/elapsed);
+
+  const accuracy = typedChars
+    ? Math.round(correctChars/typedChars*100)
+    : 100;
+
+  $("time").textContent = formatTime(remaining);
+  $("wpm").textContent = wpm;
+  $("accuracy").textContent = accuracy+"%";
+
+  $("bar").style.width =
+    ((1-remaining/totalSeconds)*100)+"%";
+
+  /* Idle speed decreases gradually */
+  if(now-lastInput > 900) {
+    playerPosition = Math.max(0,playerPosition-dt*.012);
+  }
+
+  /* Four AI opponents */
+  opponents = opponents.map((position,index) =>
+    Math.min(1,position+dt*(.035+index*.004+Math.random()*.009))
+  );
+
+  playerPosition = Math.max(0,Math.min(1,playerPosition));
+
+  renderCars();
+
+  if(remaining <= 0) {
+    finishRace();
+    return;
+  }
+
+  animation = requestAnimationFrame(gameLoop);
+}
+
+/* TYPING ENGINE */
+function handleTyping() {
+  if(!running) return;
+
+  lastInput = Date.now();
+
+  const value = $("typing").value;
+  const previous = $("typing").dataset.previous || "";
+
+  if(value.length < previous.length) {
+    $("typing").dataset.previous = value;
+    return;
+  }
+
+  for(let i=previous.length;i<value.length;i++) {
+    typedChars++;
+
+    if(value[i] === currentText[i]) {
+      correctChars++;
+      streak++;
+
+      /* Accurate typing gives small acceleration */
+      playerPosition += .0008;
+    } else {
+      streak = 0;
+      playerPosition = Math.max(0,playerPosition-.015);
+    }
+
+    if(streak > 0 && streak%18 === 0) {
+      nitro = Math.min(3,nitro+1);
+      $("nitro").textContent = nitro;
+    }
+  }
+
+  $("typing").dataset.previous = value;
+  $("streak").textContent = "Streak: "+streak;
+
+  if(value === currentText) {
+    completedTexts++;
+
+    playerPosition += currentType === "word" ? .035 : .05;
+
+    if(streak >= 8) {
+      nitro = Math.min(3,nitro+1);
+      $("nitro").textContent = nitro;
+    }
+
+    $("message").textContent = "Excellent! Next challenge...";
+    choosePrompt();
+  }
+}
+
+/* NITRO */
+function useNitro() {
+  if(!running || nitro <= 0) return;
+
+  nitro--;
+  $("nitro").textContent = nitro;
+
+  playerPosition = Math.min(1,playerPosition+.075);
+
+  $("message").textContent = "⚡ NITRO BOOST!";
+  renderCars();
+}
+
+/* FINISH RACE */
+function finishRace() {
+  running = false;
+  cancelAnimationFrame(animation);
+
+  $("typing").disabled = true;
+  $("startBtn").disabled = false;
+  $("nitroBtn").disabled = true;
+
+  const elapsed = Math.max(1,(Date.now()-startTime)/60000);
+
+  const wpm = Math.round((correctChars/5)/elapsed);
+
+  const accuracy = typedChars
+    ? Math.round(correctChars/typedChars*100)
+    : 100;
+
+  const positions = [
+    {name:"YOU",position:playerPosition},
+    ...opponents.map((position,index)=>({
+      name:"RIVAL "+(index+1),
+      position
+    }))
+  ].sort((a,b)=>b.position-a.position);
+
+  const rank = positions.findIndex(x=>x.name==="YOU")+1;
+
+  const score = Math.round(
+    wpm*accuracy/100 + playerPosition*1000 + completedTexts*10
+  );
+
+  $("result").innerHTML =
+    `🏁 RACE FINISHED!<br>
+    Your position: #${rank}<br>
+    Winner: ${positions[0].name}<br>
+    WPM: ${wpm}<br>
+    Accuracy: ${accuracy}%<br>
+    Completed: ${completedTexts}<br>
+    Score: ${score}`;
+
+  $("message").textContent = "Race complete! Start another race.";
+
+  saveScore(wpm,accuracy,score);
+}
+
+/* SAVE SCORE */
+async function saveScore(wpm,accuracy,score) {
+  const {data:{user}} = await db.auth.getUser();
+
+  if(!user) return;
+
+  const username = user.email.split("@")[0];
+
+  const {error} = await db.from("scores").insert({
+    user_id:user.id,
+    username,
+    wpm,
+    accuracy,
+    mode:$("sequence").value,
+    score
+  });
+
+  if(error) {
+    $("accountMsg").textContent = "Score save error: "+error.message;
+  } else {
+    $("accountMsg").textContent = "Score saved successfully!";
+    loadLeaderboard();
+  }
+}
+
+/* AUTHENTICATION */
+async function authUser(type) {
+  const email = $("email").value.trim();
+  const password = $("password").value;
+
+  if(!email || !password) {
+    $("accountMsg").textContent = "Enter email and password.";
+    return;
+  }
+
+  const result = type === "signup"
+    ? await db.auth.signUp({email,password})
+    : await db.auth.signInWithPassword({email,password});
+
+  $("accountMsg").textContent = result.error
+    ? result.error.message
+    : type === "signup"
+      ? "Sign-up submitted. Check email if confirmation is required."
+      : "Login successful!";
+
+  updateAuth();
+}
+
+async function updateAuth() {
+  const {data:{user}} = await db.auth.getUser();
+
+  $("authStatus").textContent =
+    user ? "Signed in: "+user.email : "Guest mode";
+}
+
+async function logout() {
+  await db.auth.signOut();
+  updateAuth();
+  $("accountMsg").textContent = "Logged out.";
+}
+
+/* LEADERBOARD */
+async function loadLeaderboard() {
+  const {data,error} = await db
+    .from("scores")
+    .select("username,wpm,accuracy,score")
+    .order("score",{ascending:false})
+    .limit(10);
+
+  if(error) {
+    $("board").innerHTML =
+      `<tr><td colspan="4">Error: ${error.message}</td></tr>`;
+    return;
+  }
+
+  $("board").innerHTML = (data||[]).map(row=>`
+    <tr>
+      <td>${escapeHtml(row.username||"Player")}</td>
+      <td>${row.wpm??0}</td>
+      <td>${row.accuracy??0}%</td>
+      <td>${row.score??0}</td>
+    </tr>
+  `).join("") || '<tr><td colspan="4">No scores yet.</td></tr>';
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+}
+
+/* RESET */
+function resetRace() {
+  running = false;
+  cancelAnimationFrame(animation);
+
+  $("typing").disabled = true;
+  $("typing").value = "";
+  $("typing").dataset.previous = "";
+
+  $("startBtn").disabled = false;
+  $("nitroBtn").disabled = true;
+
+  $("time").textContent =
+    formatTime(Number($("duration").value)*60);
+
+  $("wpm").textContent = "0";
+  $("accuracy").textContent = "100%";
+  $("nitro").textContent = "0";
+  $("bar").style.width = "0%";
+
+  $("prompt").textContent = "Press START RACE to begin!";
+  $("result").textContent = "";
+  $("message").textContent = "Ready for the next race.";
+
+  playerPosition = 0;
+  opponents = [0,0,0,0];
+
+  renderCars();
+}
+
+/* EVENTS */
+$("startBtn").addEventListener("click",startRace);
+$("resetBtn").addEventListener("click",resetRace);
+$("typing").addEventListener("input",handleTyping);
+$("nitroBtn").addEventListener("click",useNitro);
+
+$("signup").addEventListener("click",()=>authUser("signup"));
+$("login").addEventListener("click",()=>authUser("login"));
+$("logout").addEventListener("click",logout);
+
+$("refreshBoard").addEventListener("click",loadLeaderboard);
+
+$("duration").addEventListener("change",()=>{
+  if(!running) {
+    $("time").textContent =
+      formatTime(Number($("duration").value)*60);
+  }
+});
+
+/* INITIAL SETUP */
+renderCars();
+updateAuth();
+$("time").textContent = "01:00";
 </script>
+
 </body>
 </html>
