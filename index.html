@@ -1,21 +1,18 @@
+HTML
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4824653094955465"
-     crossorigin="anonymous"></script>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TypeRush - Neon Racing</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta name="description" content="TypeRush - Improve your typing speed and accuracy with interactive typing challenges.">
+<title>TypeRush - Home</title>
 <style>
 :root {
   --bg:#080b18;
   --panel:#121a30;
   --cyan:#35f5ff;
   --pink:#ff3cac;
-  --green:#b8ff55;
 }
 * {box-sizing:border-box}
 body {
@@ -30,6 +27,8 @@ header {
   display:flex;
   justify-content:space-between;
   align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
 }
 .logo {
   color:var(--cyan);
@@ -37,730 +36,114 @@ header {
   font-weight:900;
   letter-spacing:2px;
 }
-main {max-width:1050px;margin:auto;padding:18px}
-.panel {
+nav {display:flex;gap:16px;flex-wrap:wrap}
+nav a,.footer-links a {
+  color:var(--cyan);
+  text-decoration:none;
+}
+nav a:hover,.footer-links a:hover {color:var(--pink)}
+main {max-width:1050px;margin:auto;padding:20px}
+.hero {
+  text-align:center;
+  padding:75px 20px;
   background:var(--panel);
   border:1px solid #304166;
-  padding:18px;
-  border-radius:16px;
-  margin-bottom:16px;
+  border-radius:18px;
+  margin-top:25px;
 }
-h1 {font-size:clamp(26px,5vw,40px)}
-h2 {color:var(--cyan);font-size:20px}
-.muted {color:#a5b2d1;line-height:1.5}
-.controls {
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  align-items:center;
-}
-select,input {
-  background:#080e20;
-  color:white;
-  border:1px solid #46577f;
-  border-radius:9px;
-  padding:12px;
-  min-width:120px;
-}
+h1 {font-size:clamp(32px,6vw,55px)}
+h1 span {color:var(--pink)}
+p {color:#a5b2d1;line-height:1.7}
 button {
   border:0;
   border-radius:9px;
-  padding:12px 17px;
+  padding:14px 25px;
   color:white;
   background:linear-gradient(110deg,#00cce8,#8b4dff);
   font-weight:bold;
   cursor:pointer;
+  font-size:16px;
 }
-button:disabled {opacity:.4}
-.secondary {background:#263451}
-.field {display:grid;gap:7px;color:#a5b2d1;font-size:13px}
-.track {
-  background:#202a40;
-  border:2px solid #405171;
+.features {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+  margin-top:25px;
+}
+.feature {
+  background:var(--panel);
+  border:1px solid #304166;
   border-radius:14px;
-  padding:10px;
-  overflow:hidden;
+  padding:22px;
 }
-.lane {
-  height:61px;
-  border-bottom:1px dashed #64718c;
-  position:relative;
-  display:flex;
-  align-items:center;
-  background:repeating-linear-gradient(90deg,transparent 0 75px,#ffffff0b 76px 78px);
-}
-.lane:last-child {border-bottom:0}
-.lane-name {
-  width:68px;
-  flex-shrink:0;
-  color:#b3bfd9;
-  font-size:10px;
-  font-weight:bold;
-}
-.car {
-  position:absolute;
-  left:68px;
-  width:57px;
-  height:37px;
-  border-radius:12px 17px 8px 8px;
-  background:var(--car);
-  display:grid;
-  place-items:center;
-  font-size:23px;
-  box-shadow:0 0 15px var(--car);
-  transition:left .15s linear;
-}
-.finish {
-  position:absolute;
-  right:10px;
-  height:100%;
-  width:9px;
-  background:repeating-linear-gradient(0deg,white 0 8px,#111 8px 16px);
-}
-.stats {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:8px;
-  margin-top:15px;
-}
-.stat {
-  background:#080e20;
-  padding:12px;
-  border-radius:10px;
+.feature h2 {color:var(--cyan)}
+footer {
+  margin-top:45px;
+  padding:30px 15px;
   text-align:center;
+  border-top:1px solid #293655;
 }
-.stat b {
-  display:block;
-  color:var(--green);
-  font-size:22px;
+.footer-links {
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+  margin:20px 0;
 }
-.stat small {color:#a5b2d1}
-.prompt {
-  font-size:clamp(20px,4vw,28px);
-  font-weight:bold;
-  line-height:1.5;
-  overflow-wrap:anywhere;
-  min-height:45px;
-}
-#typing {
-  width:100%;
-  font-size:19px;
-  margin:12px 0;
-  border-color:var(--cyan);
-}
-.progress {
-  height:8px;
-  background:#34405b;
-  border-radius:10px;
-  overflow:hidden;
-  margin-top:12px;
-}
-.progress span {
-  display:block;
-  width:0;
-  height:100%;
-  background:linear-gradient(90deg,var(--cyan),var(--pink));
-}
-.notice {color:#ffce70;min-height:22px}
-.result {color:var(--green);font-size:18px;font-weight:bold;line-height:1.8}
-table {width:100%;border-collapse:collapse}
-td,th {padding:10px;text-align:left;border-bottom:1px solid #34405b}
-@media(max-width:600px) {
-  main {padding:10px}
-  .stats {grid-template-columns:repeat(2,1fr)}
-  .panel {padding:13px}
-  .lane {height:54px}
-  .car {width:45px;height:32px}
-}
+.copyright {font-size:13px}
 </style>
 </head>
 <body>
 
 <header>
   <div class="logo">⚡ TYPERUSH</div>
-  <div id="authStatus" class="muted">Guest mode</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="game.html">Play</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
 </header>
 
 <main>
+  <section class="hero">
+    <h1>WELCOME TO <span>TYPERUSH</span></h1>
+    <p>
+      Improve your typing speed, accuracy and confidence.
+      Practice online and make every keystroke count.
+    </p>
+    <a href="game.html">
+      <button>PLAY NOW ⚡</button>
+    </a>
+  </section>
 
-<section class="panel">
-  <h1>Race With Your <span style="color:#ff3cac">Typing Speed!</span></h1>
-  <p class="muted">Type faster. Drive faster. Beat four opponents!</p>
-
-  <div class="controls">
-    <label class="field">
-      Typing sequence
-      <select id="sequence">
-        <option value="word">Words only</option>
-        <option value="sentence">Sentences only</option>
-        <option value="alternate">Alternate</option>
-        <option value="random">Random mix</option>
-      </select>
-    </label>
-
-    <label class="field">
-      Race time
-      <select id="duration">
-        <option value="1" selected>1 Minute</option>
-        <option value="2">2 Minutes</option>
-        <option value="3">3 Minutes</option>
-        <option value="5">5 Minutes</option>
-        <option value="10">10 Minutes</option>
-      </select>
-    </label>
-
-    <button id="startBtn">START RACE</button>
-    <button class="secondary" id="resetBtn">RESET</button>
-  </div>
-</section>
-
-<section class="panel">
-  <h2>🏁 Racing Track</h2>
-
-  <div class="track">
-    <div class="lane">
-      <span class="lane-name">YOU</span>
-      <div class="car" id="car0" style="--car:#35f5ff">🏎️</div>
-      <span class="finish"></span>
+  <section class="features">
+    <div class="feature">
+      <h2>⌨️ Typing Practice</h2>
+      <p>Practice typing and improve your speed and accuracy.</p>
     </div>
-    <div class="lane">
-      <span class="lane-name">RIVAL 1</span>
-      <div class="car" id="car1" style="--car:#ff3cac">🚗</div>
-      <span class="finish"></span>
+    <div class="feature">
+      <h2>📈 Track Progress</h2>
+      <p>Check your performance and work towards better results.</p>
     </div>
-    <div class="lane">
-      <span class="lane-name">RIVAL 2</span>
-      <div class="car" id="car2" style="--car:#b8ff55">🚙</div>
-      <span class="finish"></span>
+    <div class="feature">
+      <h2>🏆 Leaderboard</h2>
+      <p>Compare your scores with other players.</p>
     </div>
-    <div class="lane">
-      <span class="lane-name">RIVAL 3</span>
-      <div class="car" id="car3" style="--car:#ffad42">🏎️</div>
-      <span class="finish"></span>
-    </div>
-    <div class="lane">
-      <span class="lane-name">RIVAL 4</span>
-      <div class="car" id="car4" style="--car:#a78bfa">🚕</div>
-      <span class="finish"></span>
-    </div>
-  </div>
-
-  <div class="stats">
-    <div class="stat"><b id="time">01:00</b><small>TIME LEFT</small></div>
-    <div class="stat"><b id="wpm">0</b><small>WPM</small></div>
-    <div class="stat"><b id="accuracy">100%</b><small>ACCURACY</small></div>
-    <div class="stat"><b id="nitro">0</b><small>NITRO</small></div>
-  </div>
-
-  <div class="progress"><span id="bar"></span></div>
-</section>
-
-<section class="panel">
-  <h2>⌨️ Type Below To Drive</h2>
-  <p class="muted" id="modeLabel">Waiting for race...</p>
-
-  <div class="prompt" id="prompt">Press START RACE to begin!</div>
-
-  <input
-    id="typing"
-    type="text"
-    placeholder="Start typing here..."
-    autocomplete="off"
-    autocapitalize="off"
-    spellcheck="false"
-    disabled
-  >
-
-  <div class="controls">
-    <button class="secondary" id="nitroBtn" disabled>⚡ USE NITRO</button>
-    <span id="streak" class="muted">Streak: 0</span>
-  </div>
-
-  <p id="message" class="notice">Choose your settings and start!</p>
-  <div id="result" class="result"></div>
-</section>
-
-<section class="panel">
-  <h2>👤 Account</h2>
-  <p class="muted">Login to save your race scores.</p>
-
-  <div class="controls">
-    <input id="email" type="email" placeholder="Email">
-    <input id="password" type="password" placeholder="Password">
-    <button id="signup" class="secondary">SIGN UP</button>
-    <button id="login">LOGIN</button>
-    <button id="logout" class="secondary">LOG OUT</button>
-  </div>
-
-  <p id="accountMsg" class="notice"></p>
-
-  <h2>🏆 Leaderboard</h2>
-  <button id="refreshBoard" class="secondary">REFRESH</button>
-
-  <table>
-    <thead>
-      <tr>
-        <th>Player</th>
-        <th>WPM</th>
-        <th>Accuracy</th>
-        <th>Score</th>
-      </tr>
-    </thead>
-    <tbody id="board">
-      <tr><td colspan="4">No scores loaded.</td></tr>
-    </tbody>
-  </table>
-</section>
-
+  </section>
 </main>
 
-<script>
-/* SUPABASE CONFIG */
-const SUPABASE_URL =
-"https://pkertyofqlbxxotlxptz.supabase.co";
-
-const SUPABASE_KEY =
-"sb_publishable_bpFIwBk8OUeYtdORlpoD7A_aipRRi6a";
-
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-const $ = id => document.getElementById(id);
-
-/* TEXT LIBRARY */
-const words = [
-"bright","rocket","silver","thunder","galaxy",
-"rhythm","victory","pixel","turbo","neon",
-"forest","planet","energy","quick","clever",
-"orange","window","future","dream","light",
-"speed","power","cosmic","typing","racing",
-"champion","focus","accurate","success","drive"
-];
-
-const sentences = [
-"Fast fingers turn every keystroke into speed.",
-"Practice makes your typing stronger every day.",
-"Stay focused and race toward the finish line.",
-"Accuracy is more important than random speed.",
-"Neon lights glow across the cyber racing track.",
-"A quick learner can become a typing champion.",
-"Every correct letter moves your racing car forward."
-];
-
-/* GAME VARIABLES */
-let running = false;
-let startTime = 0;
-let endTime = 0;
-let totalSeconds = 60;
-let lastTick = 0;
-let lastInput = 0;
-let animation = 0;
-
-let playerPosition = 0;
-let opponents = [0,0,0,0];
-
-let correctChars = 0;
-let typedChars = 0;
-let completedTexts = 0;
-let streak = 0;
-let nitro = 0;
-let modeStep = 0;
-
-let currentText = "";
-let currentType = "word";
-
-/* HELPERS */
-function formatTime(seconds) {
-  seconds = Math.max(0,Math.floor(seconds));
-  return String(Math.floor(seconds/60)).padStart(2,"0")
-  + ":" +
-  String(seconds%60).padStart(2,"0");
-}
-
-function renderCars() {
-  const positions = [playerPosition,...opponents];
-
-  positions.forEach((position,index) => {
-    $("car"+index).style.left =
-      `calc(68px + (100% - 145px) * ${Math.min(1,position)})`;
-  });
-}
-
-function choosePrompt() {
-  const sequence = $("sequence").value;
-  let type;
-
-  if(sequence === "word") {
-    type = "word";
-  } else if(sequence === "sentence") {
-    type = "sentence";
-  } else if(sequence === "alternate") {
-    type = modeStep++ % 2 ? "sentence" : "word";
-  } else {
-    type = Math.random() < .5 ? "word" : "sentence";
-  }
-
-  currentType = type;
-
-  currentText = type === "word"
-    ? words[Math.floor(Math.random()*words.length)]
-    : sentences[Math.floor(Math.random()*sentences.length)];
-
-  $("prompt").textContent = currentText;
-  $("typing").value = "";
-  $("typing").dataset.previous = "";
-
-  $("modeLabel").textContent =
-    type === "word" ? "WORD CHALLENGE" : "SENTENCE CHALLENGE";
-
-  $("typing").focus();
-}
-
-/* START RACE */
-function startRace() {
-  if(running) return;
-
-  running = true;
-
-  totalSeconds = Number($("duration").value)*60;
-
-  startTime = Date.now();
-  endTime = startTime + totalSeconds*1000;
-  lastTick = startTime;
-  lastInput = startTime;
-
-  playerPosition = 0;
-  opponents = [0,0,0,0];
-
-  correctChars = 0;
-  typedChars = 0;
-  completedTexts = 0;
-  streak = 0;
-  nitro = 0;
-  modeStep = 0;
-
-  $("result").textContent = "";
-  $("message").textContent = "GO! Type accurately and beat the rivals.";
-  $("typing").disabled = false;
-  $("startBtn").disabled = true;
-  $("nitroBtn").disabled = false;
-
-  $("nitro").textContent = "0";
-  $("wpm").textContent = "0";
-  $("accuracy").textContent = "100%";
-
-  choosePrompt();
-  cancelAnimationFrame(animation);
-  gameLoop();
-}
-
-/* GAME LOOP */
-function gameLoop() {
-  if(!running) return;
-
-  const now = Date.now();
-  const dt = Math.min(.1,(now-lastTick)/1000);
-  lastTick = now;
-
-  const remaining = Math.max(0,(endTime-now)/1000);
-  const elapsed = Math.max(1,(now-startTime)/60000);
-
-  const wpm = Math.round((correctChars/5)/elapsed);
-
-  const accuracy = typedChars
-    ? Math.round(correctChars/typedChars*100)
-    : 100;
-
-  $("time").textContent = formatTime(remaining);
-  $("wpm").textContent = wpm;
-  $("accuracy").textContent = accuracy+"%";
-
-  $("bar").style.width =
-    ((1-remaining/totalSeconds)*100)+"%";
-
-  /* Idle speed decreases gradually */
-  if(now-lastInput > 900) {
-    playerPosition = Math.max(0,playerPosition-dt*.012);
-  }
-
-  /* Four AI opponents */
-  opponents = opponents.map((position,index) =>
-    Math.min(1,position+dt*(.035+index*.004+Math.random()*.009))
-  );
-
-  playerPosition = Math.max(0,Math.min(1,playerPosition));
-
-  renderCars();
-
-  if(remaining <= 0) {
-    finishRace();
-    return;
-  }
-
-  animation = requestAnimationFrame(gameLoop);
-}
-
-/* TYPING ENGINE */
-function handleTyping() {
-  if(!running) return;
-
-  lastInput = Date.now();
-
-  const value = $("typing").value;
-  const previous = $("typing").dataset.previous || "";
-
-  if(value.length < previous.length) {
-    $("typing").dataset.previous = value;
-    return;
-  }
-
-  for(let i=previous.length;i<value.length;i++) {
-    typedChars++;
-
-    if(value[i] === currentText[i]) {
-      correctChars++;
-      streak++;
-
-      /* Accurate typing gives small acceleration */
-      playerPosition += .0008;
-    } else {
-      streak = 0;
-      playerPosition = Math.max(0,playerPosition-.015);
-    }
-
-    if(streak > 0 && streak%18 === 0) {
-      nitro = Math.min(3,nitro+1);
-      $("nitro").textContent = nitro;
-    }
-  }
-
-  $("typing").dataset.previous = value;
-  $("streak").textContent = "Streak: "+streak;
-
-  if(value === currentText) {
-    completedTexts++;
-
-    playerPosition += currentType === "word" ? .035 : .05;
-
-    if(streak >= 8) {
-      nitro = Math.min(3,nitro+1);
-      $("nitro").textContent = nitro;
-    }
-
-    $("message").textContent = "Excellent! Next challenge...";
-    choosePrompt();
-  }
-}
-
-/* NITRO */
-function useNitro() {
-  if(!running || nitro <= 0) return;
-
-  nitro--;
-  $("nitro").textContent = nitro;
-
-  playerPosition = Math.min(1,playerPosition+.075);
-
-  $("message").textContent = "⚡ NITRO BOOST!";
-  renderCars();
-}
-
-/* FINISH RACE */
-function finishRace() {
-  running = false;
-  cancelAnimationFrame(animation);
-
-  $("typing").disabled = true;
-  $("startBtn").disabled = false;
-  $("nitroBtn").disabled = true;
-
-  const elapsed = Math.max(1,(Date.now()-startTime)/60000);
-
-  const wpm = Math.round((correctChars/5)/elapsed);
-
-  const accuracy = typedChars
-    ? Math.round(correctChars/typedChars*100)
-    : 100;
-
-  const positions = [
-    {name:"YOU",position:playerPosition},
-    ...opponents.map((position,index)=>({
-      name:"RIVAL "+(index+1),
-      position
-    }))
-  ].sort((a,b)=>b.position-a.position);
-
-  const rank = positions.findIndex(x=>x.name==="YOU")+1;
-
-  const score = Math.round(
-    wpm*accuracy/100 + playerPosition*1000 + completedTexts*10
-  );
-
-  $("result").innerHTML =
-    `🏁 RACE FINISHED!<br>
-    Your position: #${rank}<br>
-    Winner: ${positions[0].name}<br>
-    WPM: ${wpm}<br>
-    Accuracy: ${accuracy}%<br>
-    Completed: ${completedTexts}<br>
-    Score: ${score}`;
-
-  $("message").textContent = "Race complete! Start another race.";
-
-  saveScore(wpm,accuracy,score);
-}
-
-/* SAVE SCORE */
-async function saveScore(wpm,accuracy,score) {
-  const {data:{user}} = await db.auth.getUser();
-
-  if(!user) return;
-
-  const username = user.email.split("@")[0];
-
-  const {error} = await db.from("scores").insert({
-    user_id:user.id,
-    username,
-    wpm,
-    accuracy,
-    mode:$("sequence").value,
-    score
-  });
-
-  if(error) {
-    $("accountMsg").textContent = "Score save error: "+error.message;
-  } else {
-    $("accountMsg").textContent = "Score saved successfully!";
-    loadLeaderboard();
-  }
-}
-
-/* AUTHENTICATION */
-async function authUser(type) {
-  const email = $("email").value.trim();
-  const password = $("password").value;
-
-  if(!email || !password) {
-    $("accountMsg").textContent = "Enter email and password.";
-    return;
-  }
-
-  const result = type === "signup"
-    ? await db.auth.signUp({email,password})
-    : await db.auth.signInWithPassword({email,password});
-
-  $("accountMsg").textContent = result.error
-    ? result.error.message
-    : type === "signup"
-      ? "Sign-up submitted. Check email if confirmation is required."
-      : "Login successful!";
-
-  updateAuth();
-}
-
-async function updateAuth() {
-  const {data:{user}} = await db.auth.getUser();
-
-  $("authStatus").textContent =
-    user ? "Signed in: "+user.email : "Guest mode";
-}
-
-async function logout() {
-  await db.auth.signOut();
-  updateAuth();
-  $("accountMsg").textContent = "Logged out.";
-}
-
-/* LEADERBOARD */
-async function loadLeaderboard() {
-  const {data,error} = await db
-    .from("scores")
-    .select("username,wpm,accuracy,score")
-    .order("score",{ascending:false})
-    .limit(10);
-
-  if(error) {
-    $("board").innerHTML =
-      `<tr><td colspan="4">Error: ${error.message}</td></tr>`;
-    return;
-  }
-
-  $("board").innerHTML = (data||[]).map(row=>`
-    <tr>
-      <td>${escapeHtml(row.username||"Player")}</td>
-      <td>${row.wpm??0}</td>
-      <td>${row.accuracy??0}%</td>
-      <td>${row.score??0}</td>
-    </tr>
-  `).join("") || '<tr><td colspan="4">No scores yet.</td></tr>';
-}
-
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g,c=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  }[c]));
-}
-
-/* RESET */
-function resetRace() {
-  running = false;
-  cancelAnimationFrame(animation);
-
-  $("typing").disabled = true;
-  $("typing").value = "";
-  $("typing").dataset.previous = "";
-
-  $("startBtn").disabled = false;
-  $("nitroBtn").disabled = true;
-
-  $("time").textContent =
-    formatTime(Number($("duration").value)*60);
-
-  $("wpm").textContent = "0";
-  $("accuracy").textContent = "100%";
-  $("nitro").textContent = "0";
-  $("bar").style.width = "0%";
-
-  $("prompt").textContent = "Press START RACE to begin!";
-  $("result").textContent = "";
-  $("message").textContent = "Ready for the next race.";
-
-  playerPosition = 0;
-  opponents = [0,0,0,0];
-
-  renderCars();
-}
-
-/* EVENTS */
-$("startBtn").addEventListener("click",startRace);
-$("resetBtn").addEventListener("click",resetRace);
-$("typing").addEventListener("input",handleTyping);
-$("nitroBtn").addEventListener("click",useNitro);
-
-$("signup").addEventListener("click",()=>authUser("signup"));
-$("login").addEventListener("click",()=>authUser("login"));
-$("logout").addEventListener("click",logout);
-
-$("refreshBoard").addEventListener("click",loadLeaderboard);
-
-$("duration").addEventListener("change",()=>{
-  if(!running) {
-    $("time").textContent =
-      formatTime(Number($("duration").value)*60);
-  }
-});
-
-/* INITIAL SETUP */
-renderCars();
-updateAuth();
-$("time").textContent = "01:00";
-</script>
+<footer>
+  <div class="logo">TYPERUSH</div>
+  <p>Improve your typing. Enjoy the experience.</p>
+  <nav class="footer-links">
+    <a href="about.html">About Us</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms & Conditions</a>
+    <a href="contact.html">Contact Us</a>
+  </nav>
+  <p class="copyright">© 2026 TypeRush. All rights reserved.</p>
+</footer>
 
 </body>
 </html>
