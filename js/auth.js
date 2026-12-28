@@ -1,25 +1,43 @@
+
 // TypeRush Authentication
+
 const Auth = {
+    getClient() {
+        const client = window.supabaseClient;
+
+        if (!client) {
+            throw new Error(
+                "Supabase is not connected. Check js/supabase.js"
+            );
+        }
+
+        return client;
+    },
+
     async signup(email, password) {
-        return await supabase.auth.signUp({
+        return await this.getClient().auth.signUp({
             email,
             password
         });
     },
 
     async login(email, password) {
-        return await supabase.auth.signInWithPassword({
+        return await this.getClient().auth.signInWithPassword({
             email,
             password
         });
     },
 
     async logout() {
-        return await supabase.auth.signOut();
+        return await this.getClient().auth.signOut();
     },
 
     async getUser() {
-        const { data } = await supabase.auth.getUser();
+        const { data, error } =
+            await this.getClient().auth.getUser();
+
+        if (error) throw error;
+
         return data.user;
     }
 };
