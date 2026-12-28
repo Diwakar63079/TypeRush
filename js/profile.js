@@ -1,33 +1,55 @@
+
 // TypeRush User Profile
 
 const Profile = {
 
+    getClient() {
+        if (!window.supabaseClient) {
+            throw new Error("Supabase client is not initialized!");
+        }
+
+        return window.supabaseClient;
+    },
+
     async get() {
-        const { data: { user }, error } =
-            await supabaseClient.auth.getUser();
+        const { data, error } =
+            await this.getClient().auth.getUser();
 
-        if (error || !user) return null;
+        if (error) {
+            console.error("Profile error:", error);
+            return null;
+        }
 
-        return user;
+        return data.user || null;
     },
 
     async update(username) {
-        const { data, error } = await supabaseClient.auth.updateUser({
-            data: {
-                username: username
-            }
-        });
+        if (!username || !username.trim()) {
+            throw new Error("Username is required!");
+        }
+
+        const { data, error } =
+            await this.getClient().auth.updateUser({
+                data: {
+                    username: username.trim()
+                }
+            });
 
         if (error) {
-            console.error(error);
-            return null;
+            console.error("Update error:", error);
+            throw error;
         }
 
         return data.user;
     },
 
     async logout() {
-        return await supabaseClient.auth.signOut();
+        const { error } =
+            await this.getClient().auth.signOut();
+
+        if (error) throw error;
+
+        return true;
     }
 
 };
