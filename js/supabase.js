@@ -1,18 +1,12 @@
 
 // TypeRush Supabase Configuration
 
-const SUPABASE_URL = "YOUR_SUPABASE_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const SUPABASE_URL = "https://pkertyofqlbxxotlxptz.supabase.co";
+
+const SUPABASE_ANON_KEY = "sb_publishable_bpFIwBk8OUeYtdORlpoD7A_aipRRi6a";
 
 if (!window.supabase || !window.supabase.createClient) {
     throw new Error("Supabase library not loaded!");
-}
-
-if (
-    SUPABASE_URL === "YOUR_SUPABASE_URL" ||
-    SUPABASE_ANON_KEY === "YOUR_SUPABASE_ANON_KEY"
-) {
-    throw new Error("Add your real Supabase credentials!");
 }
 
 const supabaseClient = window.supabase.createClient(
@@ -22,4 +16,4 @@ const supabaseClient = window.supabase.createClient(
 
 window.supabaseClient = supabaseClient;
 
-console.log("TypeRush Supabase connected!");
+console.log("TypeRush Supabase initialized!");
