@@ -1,34 +1,24 @@
-// TypeRush Main Initialization
+
+// TypeRush Application Initializer
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    console.log("🚀 TypeRush Initialized!");
+    console.log("TypeRush is starting...");
 
-    // Initialize settings
-    if (window.Settings) {
-        console.log("Settings loaded");
+    if (!window.supabaseClient) {
+        console.error("Supabase connection missing!");
+    } else {
+        console.log("Supabase client ready!");
     }
 
-    // Initialize sound
-    if (window.Sound) {
-        console.log("Sound module ready");
+    if (window.Auth) {
+        console.log("Authentication module ready!");
     }
 
-    // Initialize game
-    if (window.Game) {
-        console.log("Game engine ready");
+    if (window.Profile) {
+        console.log("Profile module ready!");
     }
 
-    // Initialize notifications
-    if (window.Notifications) {
-        console.log("Notifications ready");
-    }
+    console.log("TypeRush initialization complete!");
 
-    // Application ready
-    window.TypeRush = {
-        version: "2.0",
-        ready: true
-    };
-
-    console.log("TypeRush is ready!");
 });
